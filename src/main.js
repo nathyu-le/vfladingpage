@@ -2,6 +2,8 @@ import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
 import '@fontsource/be-vietnam-pro/600.css'
 import './style.css'
+import { mountTech } from './technology.js'
+import { reveal } from './intro.js'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -18,7 +20,6 @@ import {
   BatteryCharging,
   Zap,
   Route,
-  Plus,
   Phone,
   Mail,
   Copy,
@@ -44,7 +45,6 @@ const icons = () =>
       BatteryCharging,
       Zap,
       Route,
-      Plus,
       Phone,
       Mail,
       Copy,
@@ -247,68 +247,14 @@ document.addEventListener('click', (event) => {
   else if (action) openPanel(action)
 })
 
-const parts = [
-  [
-    'Pin cao áp',
-    'Bộ pin đặt dưới sàn xe giúp hạ trọng tâm, giữ xe ổn định khi vào cua và dành thêm không gian cho khoang hành khách.',
-    55,
-    65,
-  ],
-  [
-    'Mô-tơ điện',
-    'Mô-tơ biến điện năng thành lực kéo ngay khi bạn đạp ga. Khi giảm tốc, hệ thống phanh tái sinh thu hồi một phần năng lượng về pin.',
-    32,
-    70,
-  ],
-  [
-    'Khung gầm',
-    'Khung gầm nâng đỡ thân xe và bảo vệ bộ pin. Hệ thống treo giúp bánh xe bám đường và giảm rung động truyền vào cabin.',
-    76,
-    57,
-  ],
-  [
-    'Thân xe',
-    'Đường mái vuốt thấp và tay nắm cửa ẩn trên VF 7 giúp không khí đi dọc thân xe dễ dàng hơn.',
-    69,
-    26,
-  ],
-]
-$('#parts').innerHTML = parts
-  .map(
-    ([name, desc], i) =>
-      `<div><button data-part="${i}" aria-controls="desc-${i}">${name}<i data-lucide="chevron-down"></i></button><p id="desc-${i}">${desc}</p></div>`,
-  )
-  .join('')
-$('#markers').innerHTML = parts
-  .map(
-    ([name, , x, y], i) =>
-      `<button style="left:${x}%;top:${y}%" data-part="${i}" aria-label="${name}"><i data-lucide="plus"></i></button>`,
-  )
-  .join('')
-function choosePart(index) {
-  all('#parts button').forEach((el, i) => {
-    el.setAttribute('aria-expanded', i === index)
-    el.nextElementSibling.hidden = i !== index
-  })
-  all('#markers button').forEach((el, i) =>
-    el.setAttribute('aria-pressed', i === index),
-  )
-}
-$('#cong-nghe').onclick = (event) => {
-  const part = event.target.closest('button[data-part]')
-  if (part) choosePart(+part.dataset.part)
-}
-choosePart(0)
 selectCar(car, 1, true)
 gsap.registerPlugin(ScrollTrigger)
+reveal()
+mountTech(
+  import.meta.env.VITE_TEST_DRIVE_URL ||
+    cars.find((item) => item.id === 'vf7').drive,
+)
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-  gsap.from('.cutaway', {
-    opacity: 0.35,
-    y: 25,
-    duration: 0.8,
-    ease: 'power2.out',
-    scrollTrigger: { trigger: '.cutaway', start: 'top 88%' },
-  })
   const heading = $('.closing h2')
   heading.innerHTML = heading.innerHTML.replace(
     /[^ <>]+(?=[^<>]*(<|$))/g,

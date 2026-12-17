@@ -1,0 +1,162 @@
+#intro {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse 55% 42%, #0d192a, #020306 76%);
+  animation: unveil 0.48s 1.43s ease-in-out forwards;
+  cursor: pointer;
+}
+.emblem {
+  width: min(60vw, 340px);
+  aspect-ratio: 520 / 102;
+  position: relative;
+  animation: appear 0.68s cubic-bezier(0.2, 0.7, 0.15, 1) both;
+}
+.emblem > div {
+  position: absolute;
+  inset: 0;
+  mask: url('/vinfast.png') center / contain no-repeat;
+  background:
+    linear-gradient(
+        110deg,
+        transparent 41%,
+        #69bcffb5 46%,
+        white 49%,
+        #fff 51%,
+        #9aceff99 54%,
+        transparent 59%
+      )
+      100% 50% / 270% 100% no-repeat,
+    linear-gradient(
+      175deg,
+      #fff 15%,
+      #cadaec 38%,
+      #778da9 53%,
+      #ebf6ff 64%,
+      #91aec9
+    );
+  animation: shine 1.23s 0.12s ease-in-out both;
+}
+.emblem > div:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/vinfast.png') center / contain no-repeat;
+  clip-path: inset(0 77% 0 0);
+  mix-blend-mode: screen;
+}
+.emblem:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #3b8eff,
+    #b9eaff,
+    #3b8eff,
+    transparent
+  );
+  box-shadow: 0 0 13px #007aff85;
+  animation: trace 1.5s ease-in-out both;
+}
+.emblem i {
+  position: absolute;
+  left: 10%;
+  top: 63%;
+  width: 18%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    closest-side,
+    #fff 3%,
+    #8bdaffa3 15%,
+    transparent 85%
+  );
+  animation: sparkle 0.58s 0.25s both;
+}
+.emblem i:before,
+.emblem i:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  clip-path: polygon(
+    50% 0%,
+    52% 46%,
+    100% 50%,
+    52% 54%,
+    50% 100%,
+    48% 54%,
+    0 50%,
+    48% 46%
+  );
+}
+.emblem i:after {
+  transform: rotate(45deg) scale(0.5);
+}
+.emblem i:nth-of-type(2) {
+  left: 56%;
+  top: 25%;
+  width: 11%;
+  animation-delay: 0.5s;
+}
+.emblem i:nth-of-type(3) {
+  left: 95%;
+  top: 29%;
+  width: 14%;
+  animation-delay: 0.72s;
+}
+@keyframes sparkle {
+  0% {
+    transform: translate(-50%, -50%) rotate(-30deg) scale(0);
+    opacity: 0;
+  }
+  42% {
+    transform: translate(-50%, -50%) rotate(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(35deg) scale(0);
+    opacity: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(6px);
+  }
+}
+@keyframes trace {
+  from {
+    transform: scaleX(0);
+  }
+  75% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+@keyframes shine {
+  to {
+    background-position:
+      0% 50%,
+      center;
+  }
+}
+@keyframes unveil {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intro {
+    display: none;
+  }
+}

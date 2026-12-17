@@ -1,0 +1,418 @@
+#cong-nghe {
+  height: 550svh;
+  background: #020407;
+}
+.tech-stage {
+  --stack: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 52% 60% at 68% 53%,
+    #112137 0%,
+    #060c15 52%,
+    #010203 100%
+  );
+}
+.tech-stage:before {
+  content: '';
+  position: absolute;
+  inset: 44% -15% 0;
+  background-image:
+    linear-gradient(#86b6ff26 1px, transparent 1px),
+    linear-gradient(90deg, #86b6ff26 1px, transparent 1px);
+  background-size: 64px 52px;
+  transform: perspective(300px) rotateX(66deg);
+  mask-image: radial-gradient(ellipse 45% 40% at 62% 44%, #0007, transparent);
+}
+.tech-inner {
+  height: 100%;
+  position: relative;
+}
+.tech-head,
+.tech-foot,
+.chapter {
+  z-index: 2;
+  position: absolute;
+  left: 0;
+}
+.tech-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  right: 0;
+  top: 5%;
+}
+.tech-head a,
+.scroll-tip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: #bcc7d6;
+  min-height: 44px;
+}
+.tech-head a:hover {
+  color: white;
+}
+.tech-head a svg,
+.scroll-tip svg {
+  width: 16px;
+}
+.tech-foot {
+  right: 0;
+  bottom: 4%;
+}
+.tech-foot p {
+  color: #939dad;
+  font-size: 12px;
+  text-align: right;
+  margin-bottom: 22px;
+}
+#chapters {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+#chapters button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 20px 0 10px;
+  color: #9ea7b7;
+  border-top: 2px solid #ffffff21;
+  font-size: clamp(12px, 1.1vw, 18px);
+}
+#chapters button:before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left;
+  background: linear-gradient(90deg, #1d57de, #6cb9ff);
+  box-shadow: 0 0 13px #3d95ff69;
+}
+#chapters b {
+  font-weight: 500;
+}
+#chapters button[aria-pressed='true'],
+#chapters button:hover {
+  color: white;
+}
+#chapters button[aria-pressed='true'] span {
+  color: #79b9ff;
+}
+#chapters span {
+  font-size: 0.78em;
+  font-variant-numeric: tabular-nums;
+}
+.machine {
+  position: absolute;
+  width: min(76%, 110svh);
+  aspect-ratio: 1.5;
+  left: 66%;
+  top: 46%;
+  margin-left: max(-38%, -55svh);
+  margin-top: max(-25.333%, -36.666svh);
+  pointer-events: none;
+}
+.mechanics {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  overflow: hidden;
+  mask-image:
+    linear-gradient(to right, transparent, #000 9%, #000 93%, transparent),
+    linear-gradient(transparent, #000 8%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+.machine canvas,
+.machine svg,
+.chassis,
+.leader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.floor {
+  position: absolute;
+  inset: 60% 3% 14% 12%;
+  opacity: var(--floor);
+  background: radial-gradient(
+    ellipse closest-side,
+    #000 40%,
+    #0009 68%,
+    transparent
+  );
+
+  transform: rotate(-8deg);
+}
+.chassis {
+  background: url('/exploded.webp') center / contain no-repeat;
+  clip-path: polygon(
+    0 50%,
+    20% 50%,
+    35% 53%,
+    59% 47%,
+    61% 42%,
+    81% 41%,
+    100% 41%,
+    100% 100%,
+    28% 100%,
+    28% 66%,
+    15% 63%,
+    0 55%
+  );
+  transform-origin: 0 0;
+}
+.chassis:after {
+  content: '';
+  position: absolute;
+  inset: 60% 43% 20% 48%;
+  background: radial-gradient(ellipse, #010203 25%, transparent 72%);
+  opacity: var(--cover, 0);
+}
+.leader {
+  overflow: visible;
+  filter: drop-shadow(0 1px 3px #001633);
+}
+.leader path {
+  fill: none;
+  stroke: #b3d9ff;
+  stroke-dasharray: 1;
+  stroke-width: 1.2;
+}
+.leader circle:first-child {
+  fill: #1164ef55;
+  stroke: #d2ecff;
+  animation: beacon 2.1s ease-out infinite;
+}
+.leader circle:last-child {
+  fill: white;
+  stroke: #288dff;
+  stroke-width: 2px;
+}
+@keyframes beacon {
+  0% {
+    r: 6px;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    r: 19px;
+    opacity: 0;
+  }
+}
+.chapter {
+  top: 32%;
+  width: 30%;
+  max-width: 460px;
+}
+.chapter-count {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+  color: #88beff;
+}
+.chapter h3 {
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  font-size: clamp(30px, 3.45vw, 70px);
+  line-height: 1.16;
+  margin: clamp(12px, 2svh, 24px) 0;
+}
+.chapter p {
+  font-size: clamp(14px, 1.14vw, 20px);
+  line-height: 1.72;
+  color: #bdc7d6;
+  text-wrap: pretty;
+}
+.scroll-tip,
+#tech-drive {
+  margin-top: clamp(16px, 3svh, 38px);
+}
+.scroll-tip svg {
+  color: #6db1ff;
+  animation: drift 1.8s ease-in-out infinite;
+}
+@keyframes drift {
+  50% {
+    transform: translateY(5px);
+  }
+}
+#tech-drive {
+  display: inline-flex;
+}
+@media (max-width: 900px) {
+  .chapter {
+    width: 34%;
+  }
+  #chapters button {
+    gap: 6px;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 720px) and (orientation: portrait) {
+  .tech-stage {
+    --stack: 1;
+    background: radial-gradient(ellipse 90% 40% at 50% 32%, #122236, #010203);
+  }
+  .tech-stage:before {
+    inset: 20% -45% 34%;
+  }
+  .tech-head {
+    top: 2%;
+  }
+  .tech-head a {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .tech-head .kicker {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    gap: 8px;
+  }
+  .tech-head .kicker:before {
+    width: 22px;
+  }
+  .machine {
+    top: 29%;
+    left: 50%;
+    width: min(118%, 64svh);
+    margin-left: max(-59%, -32svh);
+    margin-top: max(-39.3333%, -21.3333svh);
+  }
+  .chapter {
+    width: 100%;
+    max-width: none;
+    top: 53%;
+  }
+  .chapter h3 {
+    font-size: clamp(28px, 4.4svh, 50px);
+    margin: 10px 0;
+  }
+  .chapter p {
+    font-size: clamp(14px, 1.9svh, 18px);
+    line-height: 1.55;
+  }
+  .chapter-count {
+    font-size: 11px;
+  }
+  .tech-foot {
+    bottom: 1.5%;
+  }
+  .tech-foot p {
+    font-size: 11px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  #chapters button {
+    justify-content: center;
+    font-size: 15px;
+    flex-direction: column;
+    padding: 9px 0 4px;
+    gap: 3px;
+  }
+  #chapters button:after {
+    content: attr(data-short);
+    font-size: clamp(10px, 2.7vw, 12px);
+    white-space: nowrap;
+  }
+  #chapters b {
+    display: none;
+  }
+  #chapters {
+    gap: 6px;
+  }
+  #tech-drive,
+  .scroll-tip {
+    margin-top: 10px;
+  }
+  #tech-drive {
+    height: 44px;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .chapter {
+    top: 49%;
+  }
+  .machine {
+    top: 27%;
+    width: 55svh;
+    margin: -18.333svh 0 0 -27.5svh;
+  }
+  .chapter p {
+    font-size: 13px;
+  }
+  .chapter h3 {
+    margin: 7px 0;
+  }
+  .tech-foot p {
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .chapter {
+    top: 21%;
+    width: 36%;
+  }
+  .chapter p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .chapter h3 {
+    font-size: 25px;
+    margin: 7px 0;
+  }
+  .tech-head {
+    top: 1%;
+  }
+  .tech-foot {
+    bottom: 1%;
+  }
+  .tech-foot p {
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+  #chapters button {
+    padding: 12px 0;
+    justify-content: center;
+  }
+  #chapters b {
+    font-size: 11px;
+  }
+  #chapters span {
+    display: none;
+  }
+  #tech-drive,
+  .scroll-tip {
+    margin-top: 5px;
+    height: 38px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cong-nghe {
+    height: auto;
+  }
+  .tech-stage {
+    position: relative;
+    min-height: 520px;
+  }
+  .scroll-tip {
+    display: none;
+  }
+  .leader circle:first-child {
+    animation: none;
+  }
+}

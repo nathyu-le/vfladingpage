@@ -20,8 +20,7 @@ h1,
 h2,
 dl,
 dd,
-p,
-figure {
+p {
   margin: 0;
 }
 img {
@@ -506,11 +505,9 @@ h2 {
 .kicker + h2 {
   margin-block: 24px 36px;
 }
-#parts > div,
 details {
   border-bottom: 1px solid var(--line);
 }
-#parts button,
 summary {
   font-size: 18px;
   font-weight: 500;
@@ -523,17 +520,9 @@ summary {
   text-align: left;
   list-style: none;
 }
-#parts button svg,
 summary:after {
   transition: transform 0.35s var(--ease);
 }
-#parts button[aria-expanded='true'] {
-  color: #70a6ff;
-}
-#parts button[aria-expanded='true'] svg {
-  transform: rotate(180deg);
-}
-#parts p,
 details p,
 .note {
   font-size: 16px;
@@ -541,41 +530,6 @@ details p,
   color: var(--muted);
   padding-bottom: 22px;
   text-wrap: pretty;
-}
-.cutaway {
-  position: relative;
-}
-.cutaway img {
-  width: 100%;
-  height: auto;
-}
-#markers button {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-}
-#markers svg {
-  width: 30px;
-  height: 30px;
-  padding: 5px;
-  border-radius: 100%;
-  background: #111b;
-  border: 1px solid #fff;
-  box-shadow: 0 0 0 6px #ffffff25;
-}
-#markers button[aria-pressed='true'] svg,
-#markers button:hover svg {
-  background: var(--blue);
-  box-shadow: 0 0 0 7px #307dff48;
-}
-figcaption {
-  text-align: center;
-  color: #999fa9;
-  font-size: 12px;
-  margin-top: 12px;
 }
 .faq {
   background: #090a0c;
@@ -966,14 +920,12 @@ thead th {
     grid-template-columns: 42% 1fr;
     gap: 3%;
   }
-  #parts button,
   summary {
     font-size: 16px;
   }
   .grid {
     grid-template-columns: repeat(3, 1fr);
   }
-  #parts p,
   details p {
     font-size: 14px;
   }
@@ -1155,25 +1107,9 @@ thead th {
     padding-block: 64px;
     gap: 28px;
   }
-  .engineering {
-    display: contents;
-  }
   .section h2 {
     font-size: 36px;
     margin: 0;
-  }
-  #cong-nghe figure {
-    order: 1;
-  }
-  .cutaway {
-    margin: 0 -4%;
-  }
-  #parts {
-    order: 2;
-  }
-  #markers svg {
-    width: 26px;
-    height: 26px;
   }
   #hoi-dap h2 {
     margin-top: 22px;

@@ -8,6 +8,7 @@ let browser
 try {
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ['--enable-unsafe-swiftshader'],
   })
   const page = await browser.newPage({ reducedMotion: 'reduce' })
   const errors = []
@@ -56,8 +57,15 @@ try {
   assert.match(await page.locator('#results').textContent(), /WLTP/)
   await page.click('#results [data-id="vf9"]')
   assert.equal(await page.locator('h1').textContent(), 'VF 9')
-  await page.click('#markers [data-part="1"]')
-  assert.equal(await page.locator('#desc-1').isVisible(), true)
+  assert.equal(await page.locator('#intro').count(), 0)
+  await page.click('#chapters [data-part="1"]')
+  assert.equal(await page.locator('.chapter h3').innerText(), 'Thân xe')
+  assert.equal(
+    await page
+      .locator('#cong-nghe')
+      .evaluate((el) => el.offsetHeight <= innerHeight),
+    true,
+  )
   const motion = await browser.newPage({
     permissions: ['clipboard-read', 'clipboard-write'],
   })
@@ -68,6 +76,7 @@ try {
   })
   await motion.goto(server.resolvedUrls.local[0])
   await motion.waitForSelector('#vehicle img')
+  await motion.waitForSelector('#intro', { state: 'hidden', timeout: 4000 })
   for (const shade of [3, 2, 4, 0]) {
     await motion.click('[data-color="' + shade + '"]')
     await motion.waitForTimeout(85)
@@ -83,9 +92,91 @@ try {
   await motion.getByText('Đã sao chép liên kết').waitFor({ timeout: 3000 })
   const link = await motion.evaluate(() => navigator.clipboard.readText())
   assert.match(link, /xe=vf7&mau=0/)
+  await motion.keyboard.press('Escape')
   await motion.goto(link)
   await motion.waitForSelector('#vehicle img')
   assert.equal(await motion.locator('#shade').textContent(), 'Infinity Blanc')
+  // Jump deterministically along the real scroll track, including the return trip.
+  const scrollStep = async (step) => {
+    await motion.evaluate((step) => {
+      const section = document.querySelector('#cong-nghe')
+      window.scrollTo({
+        top:
+          section.offsetTop +
+          ((section.offsetHeight - window.innerHeight) * step) / 5,
+        behavior: 'instant',
+      })
+    }, step)
+    await motion.waitForFunction(
+      (step) =>
+        document.querySelector('[data-part="' + step + '"]').ariaPressed ===
+          'true' && +document.querySelector('.chapter').style.opacity > 0.98,
+      step,
+      { timeout: 8500 },
+    )
+  }
+  await scrollStep(0)
+  await motion.waitForFunction(
+    () => document.querySelector('.chassis').hidden,
+    undefined,
+    { timeout: 8000 },
+  )
+  const shell = motion.locator('#shell-layer')
+  const start = await shell.getAttribute('transform')
+  await scrollStep(1)
+  assert.notEqual(await shell.getAttribute('transform'), start)
+  for (const step of [2, 3, 4]) {
+    await scrollStep(step)
+    assert.equal(
+      await motion.locator('.bodywork').evaluate((el) => el.style.opacity),
+      '0',
+    )
+    assert.match(
+      await motion.locator('.leader path').getAttribute('d'),
+      /^M[0-9.]+ [0-9.]+ L/,
+    )
+  }
+  await scrollStep(5)
+  assert.equal(await motion.locator('#tech-drive').isVisible(), true)
+  await scrollStep(0)
+  assert.equal(await shell.getAttribute('transform'), start)
+  await motion.setViewportSize({ width: 390, height: 844 })
+  await motion.waitForTimeout(450)
+  await scrollStep(0)
+  await motion.click('[data-part="3"]')
+  await motion.waitForSelector('[data-part="3"][aria-pressed=true]', {
+    timeout: 8000,
+  })
+  await motion.waitForFunction(
+    () => document.querySelector('.chapter').style.opacity === '1',
+  )
+  assert.equal(await motion.locator('.chapter h3').innerText(), 'Mô-tơ điện')
+  await motion.setViewportSize({ width: 844, height: 390 })
+  await motion.waitForTimeout(500)
+  await scrollStep(4)
+  assert.equal(
+    await motion.evaluate(() => document.body.scrollWidth <= window.innerWidth),
+    true,
+  )
+  await motion.click('.tech-head a')
+  await motion.waitForFunction(
+    () => document.querySelector('#hoi-dap').getBoundingClientRect().top < 5,
+  )
+  const fallback = await browser.newPage({
+    viewport: { width: 375, height: 667 },
+  })
+  fallback.on('pageerror', (error) => errors.push(error.message))
+  await fallback.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (type, ...options) {
+      return type === 'webgl2' ? null : getContext.call(this, type, ...options)
+    }
+  })
+  await fallback.goto(server.resolvedUrls.local[0] + '#cong-nghe')
+  assert.equal(await fallback.locator('#intro').count(), 0)
+  await fallback.click('[data-part="2"]')
+  await fallback.waitForSelector('[data-part="2"][aria-pressed=true]')
+  assert.equal(await fallback.locator('.chassis').isVisible(), true)
   assert.deepEqual(errors, [])
   console.log(
     'Đã kiểm tra mẫu xe, màu sơn, cấu hình chia sẻ, báo giá, so sánh và linh kiện.',

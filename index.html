@@ -18,12 +18,27 @@
       property="og:image"
       content="https://static-cms-prod.vinfastauto.com/statics/car/vf7/hinh-anh-vinfast-vf7-hero-banner-desktop.webp"
     />
+    <link rel="stylesheet" href="/src/intro.css" />
+    <link rel="preload" as="image" crossorigin href="./vinfast.png" />
     <link rel="icon" href="./favicon.png" />
     <link rel="preload" as="image" href="./bg.webp" />
     <link rel="preload" as="image" href="./cars/vf7-1.webp" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
+    <div id="intro" aria-hidden="true">
+      <div class="emblem">
+        <div></div>
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+    <script>
+      if (
+        location.hash ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches
+      )
+        document.getElementById('intro').remove()
+    </script>
     <a href="#tong-quan" class="skip">Bỏ qua điều hướng</a>
     <header>
       <div class="wrap header-inner">
@@ -98,27 +113,80 @@
           </div>
         </div>
       </section>
-      <section id="cong-nghe" class="wrap section">
-        <div class="engineering">
-          <div class="kicker">Công nghệ VinFast</div>
-          <h2>Bên trong<br />chiếc xe điện</h2>
-          <div id="parts"></div>
-        </div>
-        <figure>
-          <div class="cutaway">
-            <img
-              src="./exploded.webp"
-              alt="Minh họa tách lớp vỏ xe, pin và hệ truyền động điện"
-              loading="lazy"
-              width="1536"
-              height="1024"
-            />
-            <div id="markers"></div>
+      <section id="cong-nghe" aria-labelledby="tech-label">
+        <div class="tech-stage">
+          <div class="wrap tech-inner">
+            <div class="tech-head">
+              <h2 class="kicker" id="tech-label">Công nghệ VinFast</h2>
+              <a href="#hoi-dap">Bỏ qua <i data-lucide="chevron-down"></i></a>
+            </div>
+            <div class="machine" aria-hidden="true">
+              <div class="floor"></div>
+              <div class="mechanics">
+                <div class="chassis"></div>
+                <canvas></canvas>
+                <svg viewBox="0 0 1536 1024" class="bodywork">
+                  <defs>
+                    <clipPath id="shell">
+                      <path
+                        d="M0 0H1536V407H1346L1346 368C1388 195 1232 216 1201 408L827 476C864 278 659 286 636 508L523 508Q513 508 502 491L471 450L306 417L299 459L268 462L236 437H0Z"
+                      />
+                    </clipPath>
+                    <clipPath id="bumper">
+                      <path
+                        d="M78 851V566H150L115 611L201 649L259 663L334 676L399 683L432 685L416 718L403 765L398 843L376 851Z"
+                      />
+                    </clipPath>
+                    <image
+                      id="cutaway"
+                      href="./exploded.webp"
+                      width="1536"
+                      height="1024"
+                    />
+                  </defs>
+                  <g id="nose" clip-path="url(#bumper)">
+                    <use href="#cutaway" />
+                  </g>
+                  <g id="shell-layer" clip-path="url(#shell)">
+                    <use href="#cutaway" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <svg class="leader" aria-hidden="true">
+              <path pathLength="1" />
+              <g>
+                <circle r="12" />
+                <circle r="4" />
+              </g>
+            </svg>
+            <div class="chapter" aria-live="polite" aria-atomic="true">
+              <div class="chapter-count"></div>
+              <h3></h3>
+              <p></p>
+              <div class="scroll-tip">
+                <i data-lucide="chevron-down"></i>Cuộn để khám phá
+              </div>
+              <a
+                class="btn primary"
+                id="tech-drive"
+                target="_blank"
+                rel="noopener"
+                hidden
+              >
+                Đăng ký lái thử <i data-lucide="arrow-up-right"></i>
+              </a>
+            </div>
+            <div class="tech-foot">
+              <p>Minh họa nguyên lý cấu tạo xe điện dựa trên VF 7</p>
+              <div
+                id="chapters"
+                role="group"
+                aria-label="Chọn bộ phận để khám phá"
+              ></div>
+            </div>
           </div>
-          <figcaption>
-            Minh họa nguyên lý cấu tạo xe điện, lấy cảm hứng từ VF 7.
-          </figcaption>
-        </figure>
+        </div>
       </section>
       <section class="faq">
         <div class="section wrap" id="hoi-dap">

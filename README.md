@@ -13,6 +13,16 @@ npm run dev
 
 Chạy `npm run build` để tạo thư mục tĩnh `dist/`. Dùng `npm run preview` để xem thử bản build. Khi triển khai, đưa toàn bộ nội dung `dist/` lên máy chủ HTTPS để trình duyệt hỗ trợ sao chép liên kết.
 
+## Cảnh khám phá VF 7
+
+Mở trang từ đầu để xem ánh sáng quét qua logo. Chạm, cuộn hoặc nhấn phím để bỏ qua. Liên kết trực tiếp đến mục `#cong-nghe` sẽ vào thẳng cảnh khám phá.
+
+Cuộn xuống để tách vỏ, tiến sát bộ pin, mô-tơ, hệ thống treo rồi lắp xe lại. Có thể cuộn ngược hoặc chọn từng mốc. Bật chế độ giảm chuyển động của thiết bị để chuyển bằng nút, bỏ qua phần mở đầu và rút gọn chiều dài trang.
+
+- `src/technology.js` điều khiển các cảnh và đường chỉ từ bộ phận tới phần giải thích bằng GSAP ScrollTrigger.
+- `src/powertrain.js` dựng cụm truyền động minh họa bằng Three.js khi phần Công nghệ vào màn hình. Thân xe và cản trước là hai lớp ảnh. Trình duyệt thiếu WebGL 2 dùng ảnh tách lớp có phóng to.
+- Mô hình minh họa nguyên lý hoạt động, không dùng để tra cứu kỹ thuật hoặc xác định trang bị của từng phiên bản.
+
 ## Nhận liên hệ về đúng nhân viên bán hàng
 
 Sao chép `.env.example` thành `.env.local` và điền các giá trị công khai. Khởi động lại Vite hoặc build lại sau khi thay đổi. Không đưa khóa bí mật vào biến có tiền tố `VITE_`.
@@ -54,4 +64,4 @@ npx playwright install chromium
 npm test
 ```
 
-Nếu đã có Chromium, có thể chạy `CHROMIUM_PATH=/usr/bin/chromium npm test` trên Linux. Bài kiểm thử tự build và chạy máy chủ tạm, duyệt toàn bộ màu, kiểm tra chế độ giảm chuyển động, thao tác di động, chuyển màu khi ảnh tải chậm, sao chép liên kết, bảng so sánh và các điểm bấm trên hình tách lớp.
+Nếu đã có Chromium, có thể chạy `CHROMIUM_PATH=/usr/bin/chromium npm test` trên Linux. Bài kiểm thử tự build và chạy máy chủ tạm, duyệt toàn bộ màu, kiểm tra chế độ giảm chuyển động, thao tác di động, chuyển màu khi ảnh tải chậm, sao chép liên kết, bảng so sánh và cuộn qua các cảnh 3D, bao gồm trường hợp trình duyệt tắt WebGL.
