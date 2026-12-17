@@ -4,6 +4,13 @@ import { preview } from 'vite'
 import cars from '../src/cars.json' with { type: 'json' }
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+async function waitForCar(page) {
+  await page.waitForFunction(
+    () => document.querySelector('#khoi-nguon')?.dataset.mode === 'complete',
+    undefined,
+    { timeout: 25000 },
+  )
+}
 async function checkShowroom(page) {
   await page.waitForSelector('#khoi-nguon', {
     state: 'detached',
@@ -108,7 +115,7 @@ try {
   await motion.waitForSelector('#vehicle img')
   await motion.waitForSelector('#intro', { state: 'hidden', timeout: 4000 })
   // Wheel inertia, keyboard navigation and a second scroll cannot escape
-  // during formation. Only an independent gesture after the car has landed can.
+  // during formation. Once fully assembled, the car lands without another input.
   assert.equal(
     await motion.locator('video,audio,.watch,.restart,.film-bar').count(),
     0,
@@ -129,13 +136,9 @@ try {
       true,
     )
   }
-  await motion.waitForSelector('#khoi-nguon[data-mode=complete]', {
-    timeout: 25000,
-  })
-  await motion.waitForTimeout(400)
+  await waitForCar(motion)
   assert.equal(await motion.evaluate(() => scrollY), 0)
   assert.equal(await motion.locator('.formed-car').isVisible(), true)
-  await motion.mouse.wheel(0, 180)
   await motion.waitForFunction(
     () =>
       Math.abs(
@@ -283,10 +286,7 @@ try {
     type: 'touchStart',
     touchPoints: [{ x: 205, y: 670 }],
   })
-  await phone.waitForSelector('#khoi-nguon[data-mode=complete]', {
-    timeout: 25000,
-  })
-  await phone.waitForTimeout(370)
+  await waitForCar(phone)
   await input.send('Input.dispatchTouchEvent', {
     type: 'touchMove',
     touchPoints: [{ x: 205, y: 22 }],
@@ -300,7 +300,26 @@ try {
     await phone.locator('#tong-quan').evaluate((el) => el.inert),
     true,
   )
-  await swipeUp()
+  // A short swipe starts moving the car before the finger is lifted.
+  await input.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: 170, y: 500 }],
+  })
+  await input.send('Input.dispatchTouchEvent', {
+    type: 'touchMove',
+    touchPoints: [{ x: 170, y: 480 }],
+  })
+  await phone.waitForFunction(
+    () =>
+      document.querySelector('#tong-quan').getBoundingClientRect().top <
+      innerHeight - 2,
+    undefined,
+    { timeout: 250 },
+  )
+  await input.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd',
+    touchPoints: [],
+  })
   await phone.waitForFunction(
     () =>
       Math.abs(
@@ -312,6 +331,12 @@ try {
   await checkShowroom(phone)
   await phone.click('#models [data-id=vf7]')
   await checkReplay(phone, () => phone.tap('header .brand'))
+  await waitForCar(phone)
+  await phone.touchscreen.tap(190, 430)
+  await phone.waitForSelector('#khoi-nguon[data-mode=crossing]', {
+    timeout: 250,
+  })
+  await checkShowroom(phone)
   await phone.close()
   assert.deepEqual(errors, [])
   console.log(

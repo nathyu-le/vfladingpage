@@ -113,10 +113,11 @@ html.arriving {
     linear-gradient(to bottom, transparent 73%, #0004);
   visibility: hidden;
 }
-[data-mode='complete'] .formed-car {
+:is([data-mode='complete'], [data-mode='crossing']) .formed-car {
   visibility: visible;
 }
-[data-mode='complete'] :is(.sculpture canvas, .pool-shine, .metal-fallback) {
+#khoi-nguon:not([data-mode='ready'], [data-mode='forming'])
+  :is(.sculpture canvas, .pool-shine, .metal-fallback) {
   display: none;
 }
 .metal-fallback {
@@ -179,8 +180,7 @@ html.arriving {
   height: 22px;
   animation: drift 1.7s ease-in-out infinite;
 }
-[data-mode='forming'] .discover,
-.crossing .discover {
+#khoi-nguon:not([data-mode='ready']) .discover {
   opacity: 0;
   pointer-events: none;
 }
@@ -192,9 +192,11 @@ html.arriving {
   z-index: 6;
   transform-origin: top center;
   max-width: none;
+  height: auto;
+  -webkit-box-reflect: below -7%
+    linear-gradient(to bottom, transparent 70%, #0004);
   filter: contrast(1.12) brightness(1.1) drop-shadow(0 12px 8px #0007);
 }
-.lobby.crossing .formed-car,
 .crossing #vehicle {
   visibility: hidden;
 }
@@ -251,11 +253,6 @@ html.arriving {
       #214f861c,
       transparent
     );
-  }
-}
-@media (max-width: 760px) {
-  .crossing :is(#model-summary, .paints, .stage-inner > .expand) {
-    opacity: var(--land);
   }
 }
 @media (prefers-reduced-motion: reduce) {

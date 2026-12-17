@@ -15,7 +15,7 @@ Chạy `npm run build` để tạo thư mục tĩnh `dist/`. Dùng `npm run prev
 
 ## Hiệu ứng mở đầu VF 9
 
-Cuộn xuống, vuốt lên hoặc nhấn phím mũi tên xuống để bắt đầu. Khi VF 9 hiện đầy đủ, thực hiện một thao tác mới để vào Tổng quan. Các thao tác cuộn trong lúc xe hình thành, kể cả quán tính và thao tác kéo dài đến khi xe hiện đủ, đều bị bỏ qua. Khi chọn liên kết điều hướng từ đầu, trang mở mục đã chọn sau khi hoàn tất hiệu ứng.
+Cuộn xuống, vuốt lên hoặc nhấn phím mũi tên xuống để bắt đầu. Khi VF 9 hiện đầy đủ, trang tự chuyển vào Tổng quan sau khoảng nửa giây. Chạm nhẹ vào cảnh xe hoặc vuốt lên để chuyển ngay. Trang chờ nếu đang mở hộp thoại hoặc chuyển sang thẻ khác. Các thao tác cuộn trong lúc xe hình thành, kể cả quán tính và thao tác kéo dài đến khi xe hiện đủ, đều bị bỏ qua. Khi chọn liên kết điều hướng từ đầu, trang mở mục đã chọn sau khi hoàn tất hiệu ứng.
 
 Khi chuyển cảnh xong, phần mở đầu được gỡ khỏi trang. Cuộn ngược hoặc chọn mũi tên ở chân trang sẽ về Tổng quan. Nhấn logo VinFast ở đầu hoặc cuối trang để tải lại phần mở đầu. Nếu đi từ phần mở đầu vào showroom, nút Quay lại của trình duyệt cũng tải lại hiệu ứng. Các lần đổi mẫu xe, màu sơn và mục trong showroom sử dụng cùng một mục lịch sử.
 

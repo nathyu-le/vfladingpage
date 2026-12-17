@@ -1,5 +1,4 @@
 import './arrival.css'
-import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { reduced } from './showroom.js'
 
@@ -8,45 +7,68 @@ import { reduced } from './showroom.js'
 function carryCar(stage, overview, finish) {
   const container = stage.parentElement
   const photo = overview.querySelector('#vehicle img:only-child')
-  const travel = stage.offsetHeight
+  const travel = stage.getBoundingClientRect().height
+  const timing = {
+    duration: 520,
+    easing: 'cubic-bezier(.28,.30,.22,1)',
+    fill: 'both',
+  }
+  const slide = [
+    { transform: 'translate3d(0,0,0)' },
+    { transform: `translate3d(0,-${travel}px,0)` },
+  ]
+  const animations = []
   let moving
-  // Keep the document pinned through the handoff. Reversing the wheel
-  // cannot interrupt the movement or leave half a section above the header.
-  const handoff = gsap.timeline({
-    defaults: { duration: 0.68, ease: 'power2.inOut' },
-    onComplete() {
-      moving?.remove()
-      container.classList.remove('crossing')
-      container.style.removeProperty('--land')
-      overview.style.removeProperty('transform')
-      finish()
-    },
-  })
-  handoff.to([stage, overview], { y: -travel }, 0)
-  if (!photo?.src.endsWith('/vf9-2.webp') || !photo.naturalWidth) return
-
-  const target = photo.getBoundingClientRect()
-  const ratio = photo.naturalWidth / photo.naturalHeight
-  const origin = stage.querySelector('.formed-car').getBoundingClientRect()
-  const width = Math.min(target.width, target.height * ratio)
-  moving = photo.cloneNode()
-  moving.className = 'moving-car'
-  moving.alt = ''
-  moving.style.width = origin.width + 'px'
-  container.append(moving)
-  container.classList.add('crossing')
-  container.style.setProperty('--land', 0)
-  handoff.fromTo(
-    moving,
-    { x: origin.left, y: origin.top },
-    {
-      x: target.left + (target.width - origin.width) / 2,
-      y: target.bottom - width / ratio - travel,
-      scale: width / origin.width,
-    },
-    0,
-  )
-  handoff.to(container, { '--land': 1, duration: 0.25 }, 0.43)
+  if (photo?.src.endsWith('/vf9-2.webp') && photo.naturalWidth) {
+    // Keep the already decoded car and its reflection on screen throughout.
+    moving = stage.querySelector('.formed-car')
+    const origin = moving.getBoundingClientRect()
+    const target = photo.getBoundingClientRect()
+    const ratio = photo.naturalWidth / photo.naturalHeight
+    const width = Math.min(target.width, target.height * ratio)
+    const x = target.left + (target.width - origin.width) / 2
+    const y = target.bottom - width / ratio - travel
+    moving.className = 'moving-car'
+    moving.style.width = origin.width + 'px'
+    container.append(moving)
+    container.classList.add('crossing')
+    animations.push(
+      moving.animate(
+        [
+          { transform: `translate3d(${origin.left}px,${origin.top}px,0)` },
+          {
+            transform: `translate3d(${x}px,${y}px,0) scale(${width / origin.width})`,
+          },
+        ],
+        timing,
+      ),
+    )
+    if (matchMedia('(max-width: 760px)').matches) {
+      for (const item of overview.querySelectorAll(
+        '#model-summary, .paints, .expand',
+      )) {
+        animations.push(
+          item.animate([{ opacity: 0 }, { opacity: 1 }], {
+            ...timing,
+            delay: 184,
+            duration: 300,
+          }),
+        )
+      }
+    }
+  }
+  // Only transform and opacity change during the slide, so the browser can
+  // composite both sections together without running layout on every frame.
+  const landing = overview.animate(slide, timing)
+  animations.push(landing, stage.animate(slide, timing))
+  function settle() {
+    landing.onfinish = landing.oncancel = null
+    for (const animation of animations) animation.cancel()
+    moving?.remove()
+    container.classList.remove('crossing')
+    finish()
+  }
+  landing.onfinish = landing.oncancel = settle
 }
 
 // The bodywork is the same transparent showroom image that the visitor
@@ -77,7 +99,7 @@ export function mountArrival() {
   const photo = stage.querySelector('.formed-car')
   const cue = stage.querySelector('.discover')
   const dialog = document.querySelector('dialog')
-  const swipe = matchMedia('(pointer: coarse)').matches
+  const swipeLabel = matchMedia('(pointer: coarse)').matches
     ? 'Vuốt lên'
     : 'Cuộn xuống'
   const events = new AbortController()
@@ -88,8 +110,8 @@ export function mountArrival() {
     waitingFor,
     started = false,
     locked = true
-  let lastWheel = -Infinity,
-    armedAt = Infinity
+  let autoEnter,
+    lastWheel = -Infinity
   const pointer = { x: 0, y: 0 },
     aim = { x: 0, y: 0 }
   const below = [overview, ...document.querySelectorAll('main>.lobby~*,footer')]
@@ -137,20 +159,46 @@ export function mountArrival() {
       })
       return
     }
+    if (mode === 'crossing') return
     if (mode !== 'complete') {
       if (!started) waitingFor = target
       begin()
       return
     }
-    mode = 'crossing'
-    cue.disabled = true
+    clearTimeout(autoEnter)
+    mode = stage.dataset.mode = 'crossing'
     function enter() {
       history.pushState({ fromIntro: true }, '', '#' + target.id)
       release()
-      ScrollTrigger.refresh()
-      target.scrollIntoView({ behavior: 'instant' })
+      if (target === overview) {
+        // A trackpad can still be coasting as the car lands.
+        if (performance.now() - lastWheel < 100) {
+          const tail = new AbortController()
+          function absorb(event) {
+            const now = performance.now()
+            if (event.ctrlKey || event.deltaY <= 0 || now - lastWheel > 100) {
+              tail.abort()
+              return
+            }
+            event.preventDefault()
+            lastWheel = now
+          }
+          window.addEventListener('wheel', absorb, {
+            passive: false,
+            signal: tail.signal,
+          })
+          setTimeout(() => tail.abort(), 450)
+        }
+        // Give the last frame a chance to paint before measuring the chapters.
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => ScrollTrigger.refresh()),
+        )
+      } else {
+        ScrollTrigger.refresh()
+        target.scrollIntoView({ behavior: 'instant' })
+      }
     }
-    if (target === overview && !reduced.matches)
+    if (target === overview && !reduced.matches && overview.animate)
       carryCar(stage, overview, enter)
     else enter()
   }
@@ -161,6 +209,16 @@ export function mountArrival() {
     root.classList.remove('arriving')
     below.forEach((el) => (el.inert = false))
   }
+  function scheduleLanding() {
+    clearTimeout(autoEnter)
+    if (mode !== 'complete' || dialog.open || document.hidden) return
+    autoEnter = setTimeout(() => {
+      if (!dialog.open && !document.hidden && mode === 'complete')
+        visit(overview)
+    }, 480)
+  }
+  dialog.addEventListener('close', scheduleLanding, { signal })
+  document.addEventListener('visibilitychange', scheduleLanding, { signal })
   function complete() {
     cancelAnimationFrame(step)
     scene?.dispose()
@@ -169,12 +227,8 @@ export function mountArrival() {
     screen.style.setProperty('--pull', 1)
     photo.style.removeProperty('visibility')
     photo.style.removeProperty('clip-path')
-    cue.querySelector('span').textContent = swipe + ' để xem tổng quan'
-    cue.disabled = false
-    // A gesture already in flight cannot release the page, even if the
-    // browser is still generating inertial wheel events after the last frame.
-    armedAt = performance.now() + 260
     if (waitingFor) visit(waitingFor)
+    else scheduleLanding()
   }
   function begin() {
     if (started || mode === 'complete') return
@@ -184,11 +238,17 @@ export function mountArrival() {
   }
   function advance() {
     if (mode === 'ready') begin()
-    else if (mode === 'complete' && performance.now() >= armedAt)
-      visit(overview)
+    else if (mode === 'complete') visit(overview)
   }
-  cue.querySelector('span').textContent = swipe + ' để khám phá'
-  cue.onclick = () => (mode === 'complete' ? visit(overview) : begin())
+  cue.querySelector('span').textContent = swipeLabel + ' để khám phá'
+  cue.onclick = begin
+  stage.addEventListener(
+    'click',
+    () => {
+      if (mode === 'complete') visit(overview)
+    },
+    { signal },
+  )
 
   // Honour links shared by sales staff and the OS accessibility setting.
   if (reduced.matches || (location.hash && location.hash !== '#khoi-nguon')) {
@@ -219,28 +279,10 @@ export function mountArrival() {
       if (event.ctrlKey || dialog.open) return
       event.preventDefault()
       const now = performance.now()
-      const fresh = now - lastWheel > 220
+      const fresh = now - lastWheel > 160
       lastWheel = now
-      if (fresh && event.deltaY > 0 && event.deltaY >= Math.abs(event.deltaX)) {
-        if (mode === 'complete' && now >= armedAt) {
-          // Absorb only the tail of this wheel gesture during the handoff.
-          const stopMomentum = new AbortController()
-          let timer
-          function tail(e) {
-            if (e.ctrlKey || e.deltaY <= 0) return stopMomentum.abort()
-            e.preventDefault()
-            clearTimeout(timer)
-            timer = setTimeout(() => stopMomentum.abort(), 200)
-          }
-          tail(event)
-          window.addEventListener('wheel', tail, {
-            passive: false,
-            signal: stopMomentum.signal,
-          })
-          setTimeout(() => stopMomentum.abort(), 1200)
-        }
+      if (fresh && event.deltaY > 0 && event.deltaY >= Math.abs(event.deltaX))
         advance()
-      }
     },
     { passive: false, signal },
   )
@@ -251,12 +293,21 @@ export function mountArrival() {
       start =
         !dialog.open &&
         event.touches.length === 1 &&
-        (mode === 'ready' || performance.now() >= armedAt)
+        (mode === 'ready' || mode === 'complete')
           ? event.touches[0]
           : null
     },
     { passive: true, signal },
   )
+  function swipe(end) {
+    if (!start || !end || dialog.open) return
+    const dy = start.clientY - end.clientY
+    const dx = start.clientX - end.clientX
+    if (dy > (mode === 'complete' ? 10 : 24) && dy > Math.abs(dx)) {
+      start = null
+      advance()
+    }
+  }
   window.addEventListener(
     'touchmove',
     (event) => {
@@ -265,6 +316,8 @@ export function mountArrival() {
         return
       }
       if (event.cancelable) event.preventDefault()
+      // Start the handoff while the finger is still moving.
+      if (mode === 'complete') swipe(event.touches[0])
     },
     { passive: false, signal },
   )
@@ -278,12 +331,8 @@ export function mountArrival() {
   window.addEventListener(
     'touchend',
     (event) => {
-      if (!start || dialog.open) return
-      const end = event.changedTouches[0]
-      const dy = start.clientY - end.clientY,
-        dx = start.clientX - end.clientX
+      swipe(event.changedTouches[0])
       start = null
-      if (dy > 24 && dy > Math.abs(dx)) advance()
     },
     { signal },
   )
