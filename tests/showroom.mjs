@@ -4,6 +4,36 @@ import { preview } from 'vite'
 import cars from '../src/cars.json' with { type: 'json' }
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+async function checkShowroom(page) {
+  await page.waitForSelector('#khoi-nguon', {
+    state: 'detached',
+    timeout: 5000,
+  })
+  assert.equal(await page.evaluate(() => scrollY), 0)
+  assert.equal(await page.locator('.moving-car').count(), 0)
+  assert.equal(await page.locator('#vehicle img').isVisible(), true)
+  assert.equal(new URL(page.url()).hash, '#tong-quan')
+  await page.mouse.wheel(0, -4000)
+  await page.keyboard.press('Home')
+  assert.equal(await page.evaluate(() => scrollY), 0)
+}
+
+async function checkReplay(page, action) {
+  const start = await page.evaluate(() => performance.timeOrigin)
+  await Promise.all([
+    page.waitForEvent('domcontentloaded', { timeout: 7000 }),
+    action(),
+  ])
+  assert.notEqual(await page.evaluate(() => performance.timeOrigin), start)
+  assert.equal(new URL(page.url()).hash, '')
+  await page.waitForSelector('html.arriving #khoi-nguon[data-mode=ready]')
+  assert.equal(await page.evaluate(() => scrollY), 0)
+  await page.mouse.wheel(0, 270)
+  await page.waitForSelector('#khoi-nguon[data-mode=forming]', {
+    timeout: 5000,
+  })
+}
+
 let browser
 try {
   browser = await chromium.launch({
@@ -113,6 +143,7 @@ try {
           document.querySelector('header').offsetHeight,
       ) < 2,
   )
+  await checkShowroom(motion)
   assert.equal(await motion.locator('h1').innerText(), 'VF 9')
   assert.equal(await motion.locator('#shade').innerText(), 'Jet Black')
   await motion.click('#models [data-id=vf7]')
@@ -132,7 +163,9 @@ try {
   const link = await motion.evaluate(() => navigator.clipboard.readText())
   assert.match(link, /xe=vf7&mau=0/)
   await motion.keyboard.press('Escape')
+  await checkReplay(motion, () => motion.goBack())
   await motion.goto(link)
+  assert.equal(await motion.locator('#khoi-nguon').count(), 0)
   await motion.waitForSelector('#vehicle img')
   assert.equal(await motion.locator('#shade').textContent(), 'Infinity Blanc')
   // Jump deterministically along the real scroll track, including the return trip.
@@ -276,6 +309,9 @@ try {
     {},
     { timeout: 5000 },
   )
+  await checkShowroom(phone)
+  await phone.click('#models [data-id=vf7]')
+  await checkReplay(phone, () => phone.tap('header .brand'))
   await phone.close()
   assert.deepEqual(errors, [])
   console.log(

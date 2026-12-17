@@ -1,69 +1,52 @@
 import './arrival.css'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { reduced } from './showroom.js'
 
 // Carry the same Jet Black paint across the studio and showroom. Use the
 // real element bounds so the car lands on the configurator at any aspect ratio.
-function carryCar(stage, screen, overview, header) {
+function carryCar(stage, overview, finish) {
+  const container = stage.parentElement
   const photo = overview.querySelector('#vehicle img:only-child')
-  if (
-    !photo?.src.endsWith('/vf9-2.webp') ||
-    !photo.naturalWidth ||
-    reduced.matches
-  )
-    return
+  const travel = stage.offsetHeight
+  let moving
+  // Keep the document pinned through the handoff. Reversing the wheel
+  // cannot interrupt the movement or leave half a section above the header.
+  const handoff = gsap.timeline({
+    defaults: { duration: 0.68, ease: 'power2.inOut' },
+    onComplete() {
+      moving?.remove()
+      container.classList.remove('crossing')
+      container.style.removeProperty('--land')
+      overview.style.removeProperty('transform')
+      finish()
+    },
+  })
+  handoff.to([stage, overview], { y: -travel }, 0)
+  if (!photo?.src.endsWith('/vf9-2.webp') || !photo.naturalWidth) return
+
   const target = photo.getBoundingClientRect()
-  const travel = overview.getBoundingClientRect().top - header.offsetHeight
-  if (travel < 10) return
-  const y0 = window.scrollY
   const ratio = photo.naturalWidth / photo.naturalHeight
-  const origin = screen.querySelector('.formed-car').getBoundingClientRect()
-  const from = {
-    width: origin.width,
-    x: origin.left + origin.width / 2,
-    y: origin.top,
-  }
-  const w = Math.min(target.width, target.height * ratio)
-  const to = {
-    width: w,
-    x: target.left + target.width / 2,
-    y: target.bottom - w / ratio - travel,
-  }
-  const moving = photo.cloneNode()
+  const origin = stage.querySelector('.formed-car').getBoundingClientRect()
+  const width = Math.min(target.width, target.height * ratio)
+  moving = photo.cloneNode()
   moving.className = 'moving-car'
   moving.alt = ''
-  const container = stage.parentElement
-  const events = new AbortController()
-  const { signal } = events
-  function finish() {
-    events.abort()
-    moving.remove()
-    container.classList.remove('crossing')
-    container.style.removeProperty('--land')
-  }
-  function update() {
-    const p = Math.min(1, Math.max(0, (window.scrollY - y0) / travel))
-    if (p >= 0.999) return finish()
-    const x = from.x + (to.x - from.x) * p
-    const y = from.y + (to.y - from.y) * p
-    const scale = 1 + (to.width / from.width - 1) * p
-    moving.style.transform =
-      'translate3d(' +
-      (x - from.width / 2) +
-      'px,' +
-      y +
-      'px,0) scale(' +
-      scale +
-      ')'
-    container.style.setProperty('--land', Math.max(0, (p - 0.73) / 0.27))
-  }
-  moving.style.width = from.width + 'px'
+  moving.style.width = origin.width + 'px'
   container.append(moving)
   container.classList.add('crossing')
-  update()
-  window.addEventListener('scroll', update, { signal, passive: true })
-  window.addEventListener('scrollend', finish, { signal })
-  window.addEventListener('pointerdown', finish, { signal })
-  setTimeout(finish, 1300)
+  container.style.setProperty('--land', 0)
+  handoff.fromTo(
+    moving,
+    { x: origin.left, y: origin.top },
+    {
+      x: target.left + (target.width - origin.width) / 2,
+      y: target.bottom - width / ratio - travel,
+      scale: width / origin.width,
+    },
+    0,
+  )
+  handoff.to(container, { '--land': 1, duration: 0.25 }, 0.43)
 }
 
 // The bodywork is the same transparent showroom image that the visitor
@@ -94,7 +77,6 @@ export function mountArrival() {
   const photo = stage.querySelector('.formed-car')
   const cue = stage.querySelector('.discover')
   const dialog = document.querySelector('dialog')
-  const header = document.querySelector('header')
   const swipe = matchMedia('(pointer: coarse)').matches
     ? 'Vuốt lên'
     : 'Cuộn xuống'
@@ -112,19 +94,70 @@ export function mountArrival() {
     aim = { x: 0, y: 0 }
   const below = [overview, ...document.querySelectorAll('main>.lobby~*,footer')]
 
+  // Only the first trip into the showroom creates a history entry. Keep
+  // section changes and paint selections on it so Back reopens the intro.
+  window.addEventListener('popstate', () => {
+    if (!location.hash || location.hash === '#khoi-nguon') location.reload()
+  })
+  document.querySelectorAll('a.brand').forEach((logo) => {
+    logo.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return
+      event.preventDefault()
+      if (history.state?.fromIntro) return history.back()
+      history.replaceState(null, '', logo.href)
+      location.reload()
+    }
+  })
+  document.addEventListener(
+    'click',
+    (event) => {
+      const link = event.target.closest('a[href^="#"]')
+      if (
+        !link ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return
+      const target = document.getElementById(link.hash.slice(1))
+      if (!target || target === stage) return
+      event.preventDefault()
+      if (mode !== 'forming') visit(target)
+    },
+    true,
+  )
+
   function visit(target) {
-    if (locked && mode !== 'complete') {
+    if (!locked) {
+      history.replaceState(history.state, '', '#' + target.id)
+      target.scrollIntoView({
+        behavior: reduced.matches ? 'instant' : 'smooth',
+      })
+      return
+    }
+    if (mode !== 'complete') {
       if (!started) waitingFor = target
       begin()
       return
     }
-    if (locked) release()
-    if (target === overview) carryCar(stage, screen, overview, header)
-    target.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' })
+    mode = 'crossing'
+    cue.disabled = true
+    function enter() {
+      history.pushState({ fromIntro: true }, '', '#' + target.id)
+      release()
+      ScrollTrigger.refresh()
+      target.scrollIntoView({ behavior: 'instant' })
+    }
+    if (target === overview && !reduced.matches)
+      carryCar(stage, overview, enter)
+    else enter()
   }
   function release() {
     locked = false
     events.abort()
+    stage.remove()
     root.classList.remove('arriving')
     below.forEach((el) => (el.inert = false))
   }
@@ -159,10 +192,10 @@ export function mountArrival() {
 
   // Honour links shared by sales staff and the OS accessibility setting.
   if (reduced.matches || (location.hash && location.hash !== '#khoi-nguon')) {
-    complete()
     release()
     return visit
   }
+  history.scrollRestoration = 'manual'
   root.classList.add('arriving')
   below.forEach((el) => (el.inert = true))
   const pin = () => {
@@ -173,24 +206,12 @@ export function mountArrival() {
   reduced.addEventListener(
     'change',
     () => {
-      if (reduced.matches) {
+      if (reduced.matches && mode !== 'crossing') {
+        waitingFor = overview
         complete()
-        release()
       }
     },
     { signal },
-  )
-  document.addEventListener(
-    'click',
-    (event) => {
-      const link = event.target.closest('a[href^="#"]')
-      if (!link) return
-      const target = document.getElementById(link.hash.slice(1))
-      if (!target || target === stage) return
-      event.preventDefault()
-      if (mode !== 'forming') visit(target)
-    },
-    { capture: true, signal },
   )
   window.addEventListener(
     'wheel',

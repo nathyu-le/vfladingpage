@@ -17,10 +17,12 @@ Chạy `npm run build` để tạo thư mục tĩnh `dist/`. Dùng `npm run prev
 
 Cuộn xuống, vuốt lên hoặc nhấn phím mũi tên xuống để bắt đầu. Khi VF 9 hiện đầy đủ, thực hiện một thao tác mới để vào Tổng quan. Các thao tác cuộn trong lúc xe hình thành, kể cả quán tính và thao tác kéo dài đến khi xe hiện đủ, đều bị bỏ qua. Khi chọn liên kết điều hướng từ đầu, trang mở mục đã chọn sau khi hoàn tất hiệu ứng.
 
+Khi chuyển cảnh xong, phần mở đầu được gỡ khỏi trang. Cuộn ngược hoặc chọn mũi tên ở chân trang sẽ về Tổng quan. Nhấn logo VinFast ở đầu hoặc cuối trang để tải lại phần mở đầu. Nếu đi từ phần mở đầu vào showroom, nút Quay lại của trình duyệt cũng tải lại hiệu ứng. Các lần đổi mẫu xe, màu sơn và mục trong showroom sử dụng cùng một mục lịch sử.
+
 - `src/arrival.js` quản lý thao tác, chuyển cảnh và hiệu ứng lộ thân xe từ dưới lên bằng ảnh VF 9 Jet Black của showroom.
 - `src/mercury.js` dựng chất lỏng, giọt bắn, gai và khung gầm bằng Three.js. `src/sculpt.js` tạo khối bàn tay theo vị trí các đốt ngón và tạo chữ V có cạnh vát. Phản chiếu thay đổi theo con trỏ.
 - `src/software.js` vẽ các khối 3D ở độ phân giải thấp hơn bằng Canvas 2D nếu thiết bị thiếu WebGL 2. Nếu trình duyệt mất ngữ cảnh đồ họa, CSS tiếp tục chuyển cảnh đơn giản.
-- Khi bật chế độ giảm chuyển động hoặc vào liên kết trực tiếp tới một mục khác, trang hiển thị xe đã hoàn chỉnh và cho cuộn bình thường.
+- Khi bật chế độ giảm chuyển động hoặc vào liên kết trực tiếp tới một mục khác, trang bỏ qua phần mở đầu và cho cuộn bình thường.
 
 ## Cảnh khám phá VF 7
 

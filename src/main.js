@@ -73,7 +73,7 @@ function updateUrl() {
   const url = new URL(location.href)
   url.searchParams.set('xe', car.id)
   url.searchParams.set('mau', color)
-  history.replaceState(null, '', url)
+  history.replaceState(history.state, '', url)
 }
 
 function selectColor(value) {
