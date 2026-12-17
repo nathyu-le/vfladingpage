@@ -26,9 +26,9 @@ export function reveal() {
         .timeline({
           defaults: { ease: 'power3.out', clearProps: 'transform,opacity' },
         })
-        .from('.screen', { opacity: 0, duration: 1.05 })
+        .from('.sculpture', { opacity: 0, duration: 1.05 })
         .from(
-          '.film-title > *, .film-bar',
+          '.arrival-title > *',
           { opacity: 0, y: 16, duration: 0.6, stagger: 0.07 },
           0.06,
         )

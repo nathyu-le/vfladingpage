@@ -16,7 +16,7 @@
     />
     <meta
       property="og:image"
-      content="https://static-cms-prod.vinfastauto.com/statics/car/vf7/hinh-anh-vinfast-vf7-hero-banner-desktop.webp"
+      content="https://vf.nhatbean.cv/cars/vf9-2.webp"
     />
     <link rel="stylesheet" href="/src/intro.css" />
     <link rel="preload" as="image" crossorigin href="./vinfast.png" />
@@ -42,7 +42,7 @@
     <a href="#tong-quan" class="skip">Bỏ qua điều hướng</a>
     <main>
       <div class="lobby">
-        <header class="daylight">
+        <header>
           <div class="wrap header-inner">
             <a href="#khoi-nguon" class="brand" aria-label="VinFast, trang chủ"
               ><img src="./vinfast.png" alt="VinFast"
@@ -67,93 +67,42 @@
             </button>
           </div>
         </header>
-        <section
-          id="khoi-nguon"
-          aria-label="Phim giới thiệu VinFast VF 9"
-          data-mode="ready"
-        >
-          <div class="screen">
-            <video
-              muted
-              playsinline
-              preload="none"
-              poster="/src/media/mercury.webp"
-              aria-describedby="film-story"
-              disablepictureinpicture
-            ></video>
-            <video
-              class="ripples"
-              muted
-              playsinline
-              preload="none"
-              aria-hidden="true"
-              hidden
-            ></video>
+        <section id="khoi-nguon" aria-label="VinFast VF 9" data-mode="ready">
+          <div class="sculpture" aria-hidden="true">
+            <div class="pool-shine"></div>
+            <canvas></canvas>
+            <div class="metal-fallback"><i></i></div>
             <img
-              class="final-frame"
-              src="/src/media/vf9.webp"
-              width="1600"
-              height="1000"
-              alt="VinFast VF 9 Jet Black"
+              class="formed-car"
+              src="./cars/vf9-2.webp"
+              width="1548"
+              height="676"
+              alt=""
             />
           </div>
-          <p id="film-story" class="sr">
+          <p class="sr">
             Bàn tay trồi lên từ vũng kim loại đen, nắm lấy chữ V và kéo logo
             chìm xuống. Kim loại nổi gai, kết thành khung xe rồi phủ lên thân
             chiếc VF 9.
           </p>
-          <div class="wrap film-content">
-            <div class="film-title">
-              <p>SUV điện hạng E</p>
-              <h2>VF 9</h2>
-              <button type="button" class="btn watch">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M6 4.5a1 1 0 0 1 1.5-.86l13 7.5a1 1 0 0 1 0 1.72l-13 7.5A1 1 0 0 1 6 19.5Z"
-                  />
-                </svg>
-                <span>Xem phim</span>
-              </button>
-            </div>
-            <div class="film-bar">
-              <div class="transport">
-                <button
-                  type="button"
-                  class="restart"
-                  aria-label="Phát lại từ đầu"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 4v6h6M3.6 10a8.5 8.5 0 1 1 .7 6" />
-                  </svg>
-                </button>
-                <time>00:00</time>
-                <div class="film-track" aria-hidden="true"><div></div></div>
-                <time>00:08</time>
-              </div>
-              <button type="button" class="swipe">
-                <span>Cuộn để khám phá</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3v17m-7-7 7 7 7-7" />
-                </svg>
-              </button>
-            </div>
+          <div class="wrap arrival-title">
+            <p class="kicker">SUV điện hạng E</p>
+            <h2>VF 9</h2>
           </div>
+          <button class="discover">
+            <span>Cuộn để khám phá</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 8 7 7 7-7" />
+            </svg>
+          </button>
         </section>
         <section id="tong-quan" aria-label="Showroom ô tô điện">
           <div class="stage">

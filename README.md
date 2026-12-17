@@ -1,6 +1,6 @@
 # Showroom xe điện VinFast
 
-Trang giới thiệu ô tô cho tư vấn bán hàng tại Việt Nam, viết bằng JavaScript, Vite và GSAP. Trang mở với phim VF 9 Jet Black, sau đó vào showroom cùng mẫu xe và màu sơn. Chọn xe trên dải ảnh hoặc trong **Mẫu xe**, sau đó chọn màu. Trên điện thoại có thể vuốt ngang ảnh xe. **Nhận báo giá** hiển thị giá từng phiên bản, đường dẫn gọi điện, soạn email và nút sao chép liên kết cấu hình.
+Trang giới thiệu ô tô cho tư vấn bán hàng tại Việt Nam, viết bằng JavaScript, Vite và GSAP. Trang mở với hiệu ứng VF 9 Jet Black, sau đó vào showroom cùng mẫu xe và màu sơn. Chọn xe trên dải ảnh hoặc trong **Mẫu xe**, sau đó chọn màu. Trên điện thoại có thể vuốt ngang ảnh xe. **Nhận báo giá** hiển thị giá từng phiên bản, đường dẫn gọi điện, soạn email và nút sao chép liên kết cấu hình.
 
 ## Chạy trên máy
 
@@ -13,11 +13,14 @@ npm run dev
 
 Chạy `npm run build` để tạo thư mục tĩnh `dist/`. Dùng `npm run preview` để xem thử bản build. Khi triển khai, đưa toàn bộ nội dung `dist/` lên máy chủ HTTPS để trình duyệt hỗ trợ sao chép liên kết.
 
-## Phim mở đầu VF 9
+## Hiệu ứng mở đầu VF 9
 
-Cuộn chuột hoặc vuốt lên một lần để khởi động phim. Cuộn tiếp để đến Tổng quan. Nút Xem phim hỗ trợ phát, tạm dừng và tiếp tục. Nút mũi tên vòng tròn phát lại từ đầu. Khách có thể bỏ qua bằng liên kết Tổng quan. Chế độ giảm chuyển động chỉ phát phim khi bấm nút.
+Cuộn xuống, vuốt lên hoặc nhấn phím mũi tên xuống để bắt đầu. Khi VF 9 hiện đầy đủ, thực hiện một thao tác mới để vào Tổng quan. Các thao tác cuộn trong lúc xe hình thành, kể cả quán tính và thao tác kéo dài đến khi xe hiện đủ, đều bị bỏ qua. Khi chọn liên kết điều hướng từ đầu, trang mở mục đã chọn sau khi hoàn tất hiệu ứng.
 
-Phim 3D dựng sẵn, không âm thanh, có bản ngang 1440 × 900 và bản nhẹ 896 × 560 cho màn hình hẹp. Tệp MP4, ảnh chờ và ảnh VF 9 cuối phim nằm trong `src/media/`. Vite đặt tên tệp theo nội dung khi build. Khi chuyển máy chủ cần hỗ trợ kiểu `video/mp4` và yêu cầu HTTP Range để phát trên Safari. Cảnh biến hình mang tính nghệ thuật, dùng ảnh VF 9 đen cho phần thân xe hoàn thiện.
+- `src/arrival.js` quản lý thao tác, chuyển cảnh và hiệu ứng lộ thân xe từ dưới lên bằng ảnh VF 9 Jet Black của showroom.
+- `src/mercury.js` dựng chất lỏng, giọt bắn, gai và khung gầm bằng Three.js. `src/sculpt.js` tạo khối bàn tay theo vị trí các đốt ngón và tạo chữ V có cạnh vát. Phản chiếu thay đổi theo con trỏ.
+- `src/software.js` vẽ các khối 3D ở độ phân giải thấp hơn bằng Canvas 2D nếu thiết bị thiếu WebGL 2. Nếu trình duyệt mất ngữ cảnh đồ họa, CSS tiếp tục chuyển cảnh đơn giản.
+- Khi bật chế độ giảm chuyển động hoặc vào liên kết trực tiếp tới một mục khác, trang hiển thị xe đã hoàn chỉnh và cho cuộn bình thường.
 
 ## Cảnh khám phá VF 7
 

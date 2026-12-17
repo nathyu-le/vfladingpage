@@ -1,0 +1,265 @@
+.lobby header {
+  position: sticky;
+  top: 0;
+  background: #000;
+  z-index: 8;
+}
+#tong-quan,
+#khoi-nguon {
+  scroll-margin-top: var(--header);
+}
+html.arriving {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scroll-behavior: auto;
+}
+.arriving :is(#khoi-nguon, header) {
+  touch-action: pinch-zoom;
+}
+#khoi-nguon {
+  isolation: isolate;
+  position: relative;
+  height: calc(100svh - var(--header));
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+}
+#khoi-nguon:before,
+#khoi-nguon:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+#khoi-nguon:before {
+  background: url('/bg.webp') center 49%/100% 100% no-repeat;
+  opacity: 0.69;
+  mask-image: linear-gradient(
+    transparent 2%,
+    #000 39%,
+    #000 72%,
+    transparent 96%
+  );
+}
+#khoi-nguon:after {
+  background:
+    linear-gradient(90deg, #000d, transparent 54%),
+    radial-gradient(ellipse 41% 34% at 65% 47%, #214f861f, transparent);
+}
+.arrival-title {
+  position: relative;
+  top: 26%;
+  pointer-events: none;
+}
+.arrival-title h2 {
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  word-spacing: -0.04em;
+  margin: 0.09em 0 0 -0.035em;
+  line-height: 1.14;
+  font-size: min(10vw, 17svh);
+  transform: scaleX(1.2);
+  width: fit-content;
+  transform-origin: left;
+  color: transparent;
+  background: linear-gradient(167deg, #fff 22%, #cdd7e6 74%, #8694a8);
+  background-clip: text;
+}
+.sculpture {
+  position: absolute;
+  aspect-ratio: 1.6;
+  width: min(79vw, 130svh);
+  top: 46%;
+  left: 60%;
+  translate: -50% -50%;
+  transform: translateX(calc(4.3vw * var(--pull, 0)))
+    scale(calc(1 - 0.09 * var(--pull, 0)));
+}
+.sculpture canvas,
+.metal-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.sculpture canvas {
+  mask-image: linear-gradient(transparent, #000 4%, #000 94%, transparent);
+}
+.pool-shine {
+  position: absolute;
+  inset: 58% 0% 9%;
+  background:
+    radial-gradient(ellipse 48% 22% at 50% 48%, #020910cc, transparent),
+    radial-gradient(
+      ellipse 49% 46% at 51% 49%,
+      #7ec4ff69,
+      #236fd733 50%,
+      transparent
+    );
+  filter: blur(5px);
+  opacity: var(--shine, 0.85);
+}
+.formed-car {
+  position: absolute;
+  top: 18.8%;
+  left: 4.65%;
+  width: 90.7%;
+  height: auto;
+  filter: contrast(1.12) brightness(1.1) drop-shadow(0 12px 8px #0007);
+  -webkit-box-reflect: below -7%
+    linear-gradient(to bottom, transparent 73%, #0004);
+  visibility: hidden;
+}
+[data-mode='complete'] .formed-car {
+  visibility: visible;
+}
+[data-mode='complete'] :is(.sculpture canvas, .pool-shine, .metal-fallback) {
+  display: none;
+}
+.metal-fallback {
+  opacity: 0;
+}
+[data-flat] .metal-fallback {
+  opacity: 1;
+}
+.metal-fallback:before {
+  content: '';
+  position: absolute;
+  inset: 56% 21% 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #030911 2%,
+    #173960 22%,
+    #90bbec 24%,
+    #152539 26%,
+    #000 47%,
+    #acc8eb 62%,
+    #041124 65%
+  );
+  box-shadow: inset 0 3px 6px #def;
+}
+.metal-fallback i {
+  position: absolute;
+  width: 25%;
+  aspect-ratio: 1.03;
+  left: 37.5%;
+  top: 21%;
+  background: linear-gradient(
+    115deg,
+    #4a6c99,
+    #f7fcff 30%,
+    #719cce 52%,
+    #d7edff 68%,
+    white
+  );
+  mask: url('/vinfast.png') left center / auto 100% no-repeat;
+}
+.discover {
+  position: absolute;
+  bottom: 4.4%;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.045em;
+  padding: 8px 12px;
+  color: #d8e3f4;
+  transition: opacity 0.32s;
+  white-space: nowrap;
+}
+.discover svg {
+  color: #82bcff;
+  width: 22px;
+  height: 22px;
+  animation: drift 1.7s ease-in-out infinite;
+}
+[data-mode='forming'] .discover,
+.crossing .discover {
+  opacity: 0;
+  pointer-events: none;
+}
+.moving-car {
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  transform-origin: top center;
+  max-width: none;
+  filter: contrast(1.12) brightness(1.1) drop-shadow(0 12px 8px #0007);
+}
+.lobby.crossing .formed-car,
+.crossing #vehicle {
+  visibility: hidden;
+}
+@media (max-width: 1023px) and (orientation: landscape) {
+  .arrival-title {
+    top: 18%;
+  }
+  .sculpture {
+    width: min(81vw, 127svh);
+    top: 44%;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .lobby {
+    --header: 54px;
+  }
+  .discover {
+    bottom: 0;
+    gap: 1px;
+    font-size: 11px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .arrival-title {
+    top: 11%;
+    text-align: center;
+  }
+  .arrival-title .kicker {
+    justify-content: center;
+  }
+  .arrival-title .kicker:before {
+    display: none;
+  }
+  .arrival-title h2 {
+    margin: 0.08em auto 0;
+    font-size: min(22vw, 11svh);
+    transform-origin: center;
+  }
+  .sculpture {
+    width: min(109vw, 94svh);
+    left: 50%;
+    top: 57%;
+    transform: none;
+  }
+  #khoi-nguon:before {
+    inset: 8% 0 0;
+    background-size: auto 84%;
+    background-position: 67% 41%;
+    opacity: 0.52;
+  }
+  #khoi-nguon:after {
+    background: radial-gradient(
+      ellipse 57% 30% at 50% 53%,
+      #214f861c,
+      transparent
+    );
+  }
+}
+@media (max-width: 760px) {
+  .crossing :is(#model-summary, .paints, .stage-inner > .expand) {
+    opacity: var(--land);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .discover svg {
+    animation: none;
+  }
+}

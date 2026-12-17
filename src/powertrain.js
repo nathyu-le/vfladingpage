@@ -78,7 +78,7 @@ function assembly(build) {
   return group
 }
 
-function rollingPlatform() {
+export function rollingPlatform() {
   const aluminium = metal(0xa4adbb, 0.27),
     chrome = metal(0xe6ecff, 0.18, 0.93)
   const steel = metal(0x465161, 0.34),

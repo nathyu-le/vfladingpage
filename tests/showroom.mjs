@@ -77,27 +77,34 @@ try {
   await motion.goto(server.resolvedUrls.local[0])
   await motion.waitForSelector('#vehicle img')
   await motion.waitForSelector('#intro', { state: 'hidden', timeout: 4000 })
-  // One wheel gesture plays the whole sequence. A second enters the showroom.
-  await motion.mouse.wheel(0, 160)
-  await motion.waitForSelector('#khoi-nguon[data-mode=playing]')
-  await motion.waitForFunction(
-    () => document.querySelector('.screen video').currentTime > 0.8,
-  )
-  await motion.click('.watch')
-  await motion.waitForSelector('#khoi-nguon[data-mode=paused]', {
-    timeout: 2000,
-  })
-  await motion.click('.watch')
-  await motion.waitForSelector('#khoi-nguon[data-mode=ended]', {
-    timeout: 14000,
-  })
-  assert.equal(await motion.evaluate(() => scrollY), 0)
+  // Wheel inertia, keyboard navigation and a second scroll cannot escape
+  // during formation. Only an independent gesture after the car has landed can.
   assert.equal(
-    await motion
-      .locator('.final-frame')
-      .evaluate((el) => getComputedStyle(el).opacity),
-    '1',
+    await motion.locator('video,audio,.watch,.restart,.film-bar').count(),
+    0,
   )
+  assert.equal(
+    await motion.locator('#khoi-nguon').getAttribute('data-flat'),
+    null,
+  )
+  await motion.mouse.wheel(0, 3900)
+  await motion.waitForSelector('#khoi-nguon[data-mode=forming]')
+  for (const key of ['End', 'PageDown', 'ArrowDown']) {
+    await motion.waitForTimeout(450)
+    await motion.mouse.wheel(0, 5000)
+    await motion.keyboard.press(key)
+    assert.equal(await motion.evaluate(() => window.scrollY), 0)
+    assert.equal(
+      await motion.locator('#tong-quan').evaluate((el) => el.inert),
+      true,
+    )
+  }
+  await motion.waitForSelector('#khoi-nguon[data-mode=complete]', {
+    timeout: 25000,
+  })
+  await motion.waitForTimeout(400)
+  assert.equal(await motion.evaluate(() => scrollY), 0)
+  assert.equal(await motion.locator('.formed-car').isVisible(), true)
   await motion.mouse.wheel(0, 180)
   await motion.waitForFunction(
     () =>
@@ -209,7 +216,7 @@ try {
   await fallback.click('[data-part="2"]')
   await fallback.waitForSelector('[data-part="2"][aria-pressed=true]')
   assert.equal(await fallback.locator('.chassis').isVisible(), true)
-  // Real touch input, including a long upward swipe and replay on mobile.
+  // A touch starting mid-animation cannot unlock the page even if it ends later.
   const phone = await browser.newPage({
     viewport: { width: 390, height: 844 },
     isMobile: true,
@@ -232,24 +239,34 @@ try {
     })
   }
   await swipeUp()
-  await phone.waitForSelector('#khoi-nguon[data-mode=playing]', {
+  await phone.waitForSelector('#khoi-nguon[data-mode=forming]', {
     timeout: 5000,
   })
-  assert.match(
-    await phone
-      .locator('.screen video')
-      .first()
-      .evaluate((el) => el.currentSrc),
-    /mobile/,
-  )
-  await phone.waitForFunction(
-    () => document.querySelector('.screen video').currentTime > 1,
-  )
-  await phone.tap('.restart')
-  await phone.waitForFunction(
-    () => document.querySelector('.screen video').currentTime < 0.9,
-  )
+  await phone.waitForTimeout(620)
+  await swipeUp()
+  await swipeUp()
   assert.equal(await phone.evaluate(() => scrollY), 0)
+  await input.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: 205, y: 670 }],
+  })
+  await phone.waitForSelector('#khoi-nguon[data-mode=complete]', {
+    timeout: 25000,
+  })
+  await phone.waitForTimeout(370)
+  await input.send('Input.dispatchTouchEvent', {
+    type: 'touchMove',
+    touchPoints: [{ x: 205, y: 22 }],
+  })
+  await input.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd',
+    touchPoints: [],
+  })
+  assert.equal(await phone.evaluate(() => scrollY), 0)
+  assert.equal(
+    await phone.locator('#tong-quan').evaluate((el) => el.inert),
+    true,
+  )
   await swipeUp()
   await phone.waitForFunction(
     () =>
@@ -262,7 +279,7 @@ try {
   await phone.close()
   assert.deepEqual(errors, [])
   console.log(
-    'Đã kiểm tra phim VF 9, vuốt, phát lại, mẫu xe, màu sơn, cấu hình chia sẻ, báo giá, so sánh và linh kiện.',
+    'Đã kiểm tra hiệu ứng VF 9, khóa cuộn, vuốt mạnh, mẫu xe, màu sơn, cấu hình chia sẻ, báo giá, so sánh và linh kiện.',
   )
 } finally {
   await browser?.close()

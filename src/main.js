@@ -3,7 +3,7 @@ import '@fontsource/be-vietnam-pro/500.css'
 import '@fontsource/be-vietnam-pro/600.css'
 import './style.css'
 import { mountTech } from './technology.js'
-import { cinema } from './cinema.js'
+import { mountArrival } from './arrival.js'
 import { reveal } from './intro.js'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -222,7 +222,7 @@ document.addEventListener('click', (event) => {
     selectCar(next, direction)
     if (dialog.open) {
       dialog.close()
-      $('#tong-quan').scrollIntoView()
+      visit($('#tong-quan'))
     }
   }
   if (button?.hasAttribute('data-color')) selectColor(+button.dataset.color)
@@ -250,7 +250,7 @@ document.addEventListener('click', (event) => {
 
 selectCar(car, 1, true)
 gsap.registerPlugin(ScrollTrigger)
-cinema()
+const visit = mountArrival()
 reveal()
 mountTech(
   import.meta.env.VITE_TEST_DRIVE_URL ||
