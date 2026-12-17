@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050607" />
+    <title>VinFast | Khám phá các dòng ô tô điện, màu xe và giá bán</title>
+    <meta
+      name="description"
+      content="Chọn màu ngoại thất, xem giá và so sánh quãng đường, công suất, dung lượng pin của các dòng xe điện VinFast tại Việt Nam. Đăng ký lái thử."
+    />
+    <meta property="og:title" content="Khám phá ô tô điện VinFast" />
+    <meta
+      property="og:description"
+      content="Thử màu sơn, so sánh thông số và chọn mẫu xe cho hành trình của bạn."
+    />
+    <meta
+      property="og:image"
+      content="https://static-cms-prod.vinfastauto.com/statics/car/vf7/hinh-anh-vinfast-vf7-hero-banner-desktop.webp"
+    />
+    <link rel="icon" href="./favicon.png" />
+    <link rel="preload" as="image" href="./bg.webp" />
+    <link rel="preload" as="image" href="./cars/vf7-1.webp" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a href="#tong-quan" class="skip">Bỏ qua điều hướng</a>
+    <header>
+      <div class="wrap header-inner">
+        <a href="#tong-quan" class="brand" aria-label="VinFast, trang chủ"
+          ><img src="./vinfast.png" alt="VinFast"
+        /></a>
+        <nav aria-label="Điều hướng chính">
+          <a href="#tong-quan" class="current">Tổng quan</a>
+          <button data-action="models">
+            Mẫu xe <i data-lucide="chevron-down"></i>
+          </button>
+          <a href="#cong-nghe">Công nghệ</a>
+          <button data-action="compare">So sánh xe</button>
+        </nav>
+        <a class="btn drive" target="_blank" rel="noopener" data-drive
+          ><i data-lucide="steering-wheel"></i>Đăng ký lái thử</a
+        >
+        <button
+          class="hamburger circle"
+          data-action="menu"
+          aria-label="Mở menu"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="tong-quan" aria-label="Showroom ô tô điện">
+        <div class="stage">
+          <div class="wrap stage-inner">
+            <div class="identity">
+              <div id="model-summary" aria-live="polite">
+                <div class="kicker" id="category"></div>
+                <h1></h1>
+                <p class="from">Giá từ <strong id="price"></strong></p>
+              </div>
+              <div class="actions">
+                <button class="btn primary" data-action="quote">
+                  Nhận báo giá <i data-lucide="arrow-up-right"></i>
+                </button>
+                <button class="btn secondary" data-action="details">
+                  Xem chi tiết
+                </button>
+              </div>
+            </div>
+            <div class="scene" id="scene">
+              <div class="vehicle" id="vehicle"></div>
+            </div>
+            <dl id="specs"></dl>
+            <div class="paints">
+              <div id="swatches" role="group" aria-label="Màu ngoại thất"></div>
+              <p id="shade" aria-live="polite"></p>
+            </div>
+            <button
+              class="circle expand"
+              data-action="expand"
+              aria-label="Phóng to xe"
+            >
+              <i data-lucide="maximize"></i>
+            </button>
+          </div>
+        </div>
+        <div class="collection">
+          <div class="wrap rail">
+            <button class="circle" id="previous" aria-label="Mẫu xe trước">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <div id="models" role="group" aria-label="Chọn mẫu xe"></div>
+            <button class="circle" id="next" aria-label="Mẫu xe sau">
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="cong-nghe" class="wrap section">
+        <div class="engineering">
+          <div class="kicker">Công nghệ VinFast</div>
+          <h2>Bên trong<br />chiếc xe điện</h2>
+          <div id="parts"></div>
+        </div>
+        <figure>
+          <div class="cutaway">
+            <img
+              src="./exploded.webp"
+              alt="Minh họa tách lớp vỏ xe, pin và hệ truyền động điện"
+              loading="lazy"
+              width="1536"
+              height="1024"
+            />
+            <div id="markers"></div>
+          </div>
+          <figcaption>
+            Minh họa nguyên lý cấu tạo xe điện, lấy cảm hứng từ VF 7.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="faq">
+        <div class="section wrap" id="hoi-dap">
+          <div>
+            <div class="kicker">Hỏi đáp</div>
+            <h2>Trước khi<br />chọn xe</h2>
+          </div>
+          <div>
+            <details>
+              <summary>Giá trên trang đã gồm chi phí lăn bánh chưa?</summary>
+              <p>
+                Giá hiển thị là giá bán tham khảo của phiên bản khởi điểm. Chi
+                phí lăn bánh phụ thuộc vào địa phương, biển số, bảo hiểm và ưu
+                đãi tại thời điểm mua. Chọn “Nhận báo giá” để yêu cầu báo giá cụ
+                thể.
+              </p>
+            </details>
+            <details>
+              <summary>Làm sao để biết màu nào có sẵn?</summary>
+              <p>
+                Chọn mẫu xe và thử các màu ngoại thất ngay trên ảnh. Màu thực tế
+                có thể khác tùy ánh sáng và màn hình. Hãy liên hệ tư vấn để xác
+                nhận màu theo phiên bản, phụ phí và thời gian giao xe.
+              </p>
+            </details>
+            <details>
+              <summary>Quãng đường mỗi lần sạc được đo thế nào?</summary>
+              <p>
+                Số liệu dành cho phiên bản khởi điểm theo chuẩn NEDC, riêng VF 9
+                theo chuẩn WLTP. Tốc độ, tải trọng, điều hòa, thời tiết và tình
+                trạng pin đều ảnh hưởng đến quãng đường thực tế.
+              </p>
+            </details>
+            <details>
+              <summary>Có thể sạc xe ở đâu?</summary>
+              <p>
+                Bạn có thể sạc tại nhà với thiết bị và nguồn điện phù hợp hoặc
+                tìm
+                <a
+                  href="https://vinfastauto.com/vn_vi/tram-sac-oto-dien"
+                  target="_blank"
+                  rel="noopener"
+                  >trạm sạc ô tô điện</a
+                >
+                trên hành trình. Thời gian sạc phụ thuộc vào xe, trụ sạc và mức
+                pin ban đầu.
+              </p>
+            </details>
+            <details>
+              <summary>VF Wild có phải xe thuần điện không?</summary>
+              <p>
+                VF Wild dùng mô-tơ điện để dẫn động và có thêm máy phát chạy
+                xăng để mở rộng phạm vi di chuyển. Quãng đường ghi trên trang
+                chỉ tính phần chạy điện.
+              </p>
+            </details>
+            <details>
+              <summary>Đăng ký lái thử như thế nào?</summary>
+              <p>
+                Chọn xe rồi bấm “Đăng ký lái thử” để mở biểu mẫu của VinFast.
+                Chọn mẫu xe và địa điểm trên biểu mẫu, điền thông tin liên hệ và
+                chờ xác nhận lịch.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="closing section wrap">
+        <h2>Chọn xe trên màn hình.<br />Cảm nhận sau tay lái.</h2>
+        <a class="btn primary" target="_blank" rel="noopener" data-drive
+          >Đăng ký lái thử <i data-lucide="arrow-up-right"></i
+        ></a>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#tong-quan" class="brand"
+        ><img src="./vinfast.png" alt="VinFast"
+      /></a>
+      <a href="https://vinfastauto.com/vn_vi" target="_blank" rel="noopener"
+        >Nguồn thông tin và ảnh xe từ VinFast Việt Nam</a
+      >
+      <a href="#hoi-dap">Hỏi đáp</a>
+      <a
+        href="https://vinfastauto.com/vn_vi/privacy-policy"
+        target="_blank"
+        rel="noopener"
+        >Quyền riêng tư</a
+      >
+      <a href="#tong-quan" class="circle" aria-label="Về đầu trang"
+        ><i data-lucide="arrow-up"></i
+      ></a>
+    </footer>
+    <dialog aria-labelledby="panel-title">
+      <button data-action="close" aria-label="Đóng" class="close circle">
+        <i data-lucide="x"></i>
+      </button>
+      <div id="panel"></div>
+    </dialog>
+  </body>
+</html>

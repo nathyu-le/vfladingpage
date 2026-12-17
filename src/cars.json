@@ -1,0 +1,484 @@
+[
+  {
+    "id": "vf2",
+    "name": "VF 2",
+    "type": "Xe điện đô thị",
+    "range": 210,
+    "power": 30,
+    "battery": 18.3,
+    "seats": 4,
+    "variants": [
+      {
+        "label": "VF 2",
+        "price": 188000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Desat Silver",
+      "Solar Ruby",
+      "Yellow",
+      "Sky Blue",
+      "Urban Mint",
+      "Rose Pink",
+      "Be Pebble"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf2",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=VF2"
+  },
+  {
+    "id": "vf3",
+    "name": "VF 3",
+    "type": "Mini SUV điện",
+    "range": 215,
+    "power": 30,
+    "battery": 18.64,
+    "seats": 4,
+    "variants": [
+      {
+        "label": "VF 3 Eco",
+        "price": 285000000
+      },
+      {
+        "label": "VF 3 Plus",
+        "price": 296000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Zenith Grey",
+      "Solar Ruby",
+      "Summer Yellow - Infinity Blanc",
+      "Sky Blue - Infinity Blanc",
+      "Rose Pink - Infinity Blanc",
+      "Urban Mint"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf3",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=VF3"
+  },
+  {
+    "id": "vf5",
+    "name": "VF 5",
+    "type": "SUV điện hạng A",
+    "range": 326,
+    "power": 100,
+    "battery": 37.23,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "VF 5",
+        "price": 496000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Zenith Grey",
+      "Solar Ruby",
+      "Summer Yellow - Jet Black",
+      "Sky Blue - Infinity Blanc",
+      "Urban Mint"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf5",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=VF5"
+  },
+  {
+    "id": "vf6",
+    "name": "VF 6",
+    "type": "SUV điện hạng B",
+    "range": 485,
+    "power": 130,
+    "battery": 59.6,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "VF 6 Eco",
+        "price": 646000000
+      },
+      {
+        "label": "VF 6 Plus",
+        "price": 699000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Zenith Grey",
+      "Jet Black",
+      "Urban Mint",
+      "Solar Ruby"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=VF6"
+  },
+  {
+    "id": "vf7",
+    "name": "VF 7",
+    "type": "SUV điện hạng C",
+    "range": 440,
+    "power": 130,
+    "battery": 59.6,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "VF 7 Eco",
+        "price": 740000000
+      },
+      {
+        "label": "VF 7 Plus",
+        "price": 830000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Zenith Grey",
+      "Jet Black",
+      "Solar Ruby",
+      "Urban Mint"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=VF7"
+  },
+  {
+    "id": "vf8",
+    "name": "VF 8",
+    "type": "SUV điện hạng D",
+    "range": 635,
+    "power": 150,
+    "battery": 87.7,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "VF 8 Eco",
+        "price": 898000000
+      },
+      {
+        "label": "VF 8 Plus",
+        "price": 1079000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Jet Black",
+      "Crimson Red",
+      "Ivy Green"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=VF8"
+  },
+  {
+    "id": "vf9",
+    "name": "VF 9",
+    "type": "SUV điện hạng E",
+    "range": 626,
+    "power": 300,
+    "battery": 123,
+    "seats": 7,
+    "variants": [
+      {
+        "label": "VF 9 Eco",
+        "price": 1348000000
+      },
+      {
+        "label": "VF 9 Plus",
+        "price": 1529000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Zenith Grey",
+      "Jet Black",
+      "Urban Mint",
+      "Crimson Red",
+      "Ivy Green",
+      "Desat Silver"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=VF9"
+  },
+  {
+    "id": "mpv7",
+    "name": "VF MPV 7",
+    "type": "MPV điện gia đình",
+    "range": 450,
+    "power": 150,
+    "battery": 60.13,
+    "seats": 7,
+    "variants": [
+      {
+        "label": "VF MPV 7",
+        "price": 750000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Zenith Grey",
+      "Jet Black",
+      "Solar Ruby",
+      "Moonlit Ocean",
+      "Introspective Brown"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-mpv7",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=VFMPV7"
+  },
+  {
+    "id": "vf5-premium",
+    "name": "VF 5 Premium",
+    "type": "SUV điện hạng A",
+    "range": 370,
+    "power": 72,
+    "battery": 43,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "Premium",
+        "price": 540000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc - Jet Black",
+      "Jet Black - Stealth Gray",
+      "Moonlit Ocean - Jet Black",
+      "Solar Ruby - Jet Black",
+      "Zenith Grey - Jet Black",
+      "Pebble Beige - Jet Black"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-premium",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html"
+  },
+  {
+    "id": "vf6-moi",
+    "name": "VF 6 Mới",
+    "type": "SUV điện hạng B",
+    "range": 510,
+    "power": 130,
+    "battery": 60,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "Comfort",
+        "price": 646000000
+      },
+      {
+        "label": "Premium",
+        "price": 715000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Jet Black",
+      "Moonlit Ocean",
+      "Zenith Grey",
+      "Solar Ruby"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf6-moi",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html"
+  },
+  {
+    "id": "vf8-moi",
+    "name": "VF 8 Thế hệ mới",
+    "type": "SUV điện thế hệ mới",
+    "range": 480,
+    "power": 170,
+    "battery": 60.13,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "VF 8 Thế hệ mới",
+        "price": 899000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Starburst Blue",
+      "Jet Black",
+      "Solar Ruby",
+      "Solar Ruby - Jet Black",
+      "Vitality Orange - Jet Black",
+      "Starburst Blue - Infinity Blanc",
+      "Mysterioso Purple - Stealth Gray",
+      "Jet Black - Stealth Gray",
+      "Vitality Orange - Infinity Blanc",
+      "Vitality Orange",
+      "Mysterioso Purple"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=VF8-the-he-moi"
+  },
+  {
+    "id": "wild",
+    "name": "VF Wild",
+    "type": "Bán tải điện REEV",
+    "range": ">250",
+    "power": 160,
+    "battery": 46.4,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "VF Wild",
+        "price": 860000000
+      }
+    ],
+    "colors": [],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html"
+  },
+  {
+    "id": "minio",
+    "name": "Minio Green",
+    "type": "Xe điện đô thị",
+    "range": 210,
+    "power": 30,
+    "battery": 18.3,
+    "seats": 4,
+    "variants": [
+      {
+        "label": "Minio Green",
+        "price": 188000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Jet Black",
+      "Solar Ruby",
+      "Rose Metallic",
+      "Tropical Jade",
+      "Tropical Jade - Infinity Blanc",
+      "Tropical Jade - Summer Yellow",
+      "Solar Ruby - Infinity Blanc",
+      "Rose Metallic - Desat Silver",
+      "Rose Metallic - Aqua Blue",
+      "Jet Black - Summer Yellow",
+      "Desat Silver - Jet Black"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/minio-green",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=MinioGreen"
+  },
+  {
+    "id": "herio",
+    "name": "Herio Green",
+    "type": "SUV điện dịch vụ",
+    "range": 326,
+    "power": 100,
+    "battery": 37.23,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "Herio Green",
+        "price": 450000000
+      }
+    ],
+    "colors": [
+      "Jet Black",
+      "Desat Silver",
+      "Solar Ruby",
+      "Infinity Blanc"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/herio-green",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=HerioGreen"
+  },
+  {
+    "id": "vf5-green",
+    "name": "VF 5 Green",
+    "type": "SUV điện dịch vụ",
+    "range": 320,
+    "power": 72,
+    "battery": 37.23,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "Green",
+        "price": 460000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Desat Silver",
+      "Jet Black",
+      "Solar Ruby",
+      "Aqua Blue"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html"
+  },
+  {
+    "id": "nerio",
+    "name": "Nerio Green",
+    "type": "SUV điện dịch vụ",
+    "range": 318.6,
+    "power": 110,
+    "battery": 41.9,
+    "seats": 5,
+    "variants": [
+      {
+        "label": "Nerio Green",
+        "price": 668000000
+      }
+    ],
+    "colors": [],
+    "interior": false,
+    "url": "https://shop.vinfastauto.com/vn_vi/nerio-green.html",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html"
+  },
+  {
+    "id": "limo",
+    "name": "VF Limo Green",
+    "type": "MPV điện dịch vụ",
+    "range": 450,
+    "power": 150,
+    "battery": 60.13,
+    "seats": 7,
+    "variants": [
+      {
+        "label": "VF Limo Green",
+        "price": 699000000
+      }
+    ],
+    "colors": [
+      "Infinity Blanc",
+      "Desat Silver",
+      "Jet Black",
+      "Solar Ruby"
+    ],
+    "interior": true,
+    "url": "https://vinfastauto.com/vn_vi/limo-green",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=LimoGreen"
+  },
+  {
+    "id": "ecvan",
+    "name": "EC Van",
+    "type": "Xe tải điện",
+    "range": 175,
+    "power": 30,
+    "battery": 18.23,
+    "seats": 2,
+    "variants": [
+      {
+        "label": "EC Van",
+        "price": 248000000
+      }
+    ],
+    "colors": [
+      "Urban Mint",
+      "Infinity Blanc",
+      "Yellow",
+      "Solar Ruby"
+    ],
+    "interior": false,
+    "url": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
+    "drive": "https://shop.vinfastauto.com/vn_vi/dang-ky-lai-thu.html?modelId=ECVan"
+  }
+]
