@@ -1,10 +1,32 @@
 <!doctype html>
+<!--
+    _   ____          __  ____
+   / | / / /_  ____ _/ /_/ __ )___  ____ _____
+  /  |/ / __ \/ __ `/ __/ __  / _ \/ __ `/ __ \
+ / /|  / / / / /_/ / /_/ /_/ /  __/ /_/ / / / /
+/_/ |_/_/ /_/\__,_/\__/_____/\___/\__,_/_/ /_/
+
+  Thiết kế & lập trình bởi NhatBean
+  https://nhatbean.cv
+-->
 <html lang="vi">
-  <!-- Thiết kế & lập trình bởi NhatBean · https://nhatbean.cv -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050607" />
+    <script>
+      {
+        const signature = document.documentElement.previousSibling
+        if (signature?.nodeType === Node.COMMENT_NODE && signature.data.includes('NhatBean')) {
+          const [art, credit] = signature.data.split('\n\n')
+          console.log(
+            '%c' + art + '\n\n%c' + credit,
+            'color: #398bfa; font: bold 12px/1.1 monospace',
+            'color: #398bfa; font: 12px/1.5 monospace',
+          )
+        }
+      }
+    </script>
     <title>VinFast | Khám phá các dòng ô tô điện, màu xe và giá bán</title>
     <meta
       name="description"
