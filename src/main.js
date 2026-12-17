@@ -3,6 +3,7 @@ import '@fontsource/be-vietnam-pro/500.css'
 import '@fontsource/be-vietnam-pro/600.css'
 import './style.css'
 import { mountTech } from './technology.js'
+import { cinema } from './cinema.js'
 import { reveal } from './intro.js'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -58,14 +59,14 @@ const selections = new Map()
 const search = new URLSearchParams(location.search)
 let car =
   cars.find((item) => item.id === search.get('xe')) ||
-  cars.find((item) => item.id === 'vf7')
+  cars.find((item) => item.id === 'vf9')
 const requested = Number(search.get('mau') ?? -1)
+const defaultPaint = (item) =>
+  item.id === 'vf9' ? 2 : item.id === 'vf7' ? 1 : 0
 let color =
   Number.isInteger(requested) && requested >= 0 && requested < car.colors.length
     ? requested
-    : car.id === 'vf7'
-      ? 1
-      : 0
+    : defaultPaint(car)
 let zoomCar
 
 function updateUrl() {
@@ -103,7 +104,7 @@ function selectCar(next, direction = 1, initial = false) {
     if (next === car) return alignRail(true)
     selections.set(car.id, color)
     car = next
-    color = selections.get(next.id) ?? (next.id === 'vf7' ? 1 : 0)
+    color = selections.get(next.id) ?? defaultPaint(next)
     updateUrl()
   }
   showCar(car, color, initial ? 'instant' : 'model', direction)
@@ -249,6 +250,7 @@ document.addEventListener('click', (event) => {
 
 selectCar(car, 1, true)
 gsap.registerPlugin(ScrollTrigger)
+cinema()
 reveal()
 mountTech(
   import.meta.env.VITE_TEST_DRIVE_URL ||

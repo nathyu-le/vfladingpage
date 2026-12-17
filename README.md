@@ -1,6 +1,6 @@
 # Showroom xe điện VinFast
 
-Trang giới thiệu ô tô cho tư vấn bán hàng tại Việt Nam, viết bằng JavaScript, Vite và GSAP. Trang mở với VF 7 màu Zenith Grey. Chọn xe trên dải ảnh hoặc trong **Mẫu xe**, sau đó chọn màu. Trên điện thoại có thể vuốt ngang ảnh xe. **Nhận báo giá** hiển thị giá từng phiên bản, đường dẫn gọi điện, soạn email và nút sao chép liên kết cấu hình.
+Trang giới thiệu ô tô cho tư vấn bán hàng tại Việt Nam, viết bằng JavaScript, Vite và GSAP. Trang mở với phim VF 9 Jet Black, sau đó vào showroom cùng mẫu xe và màu sơn. Chọn xe trên dải ảnh hoặc trong **Mẫu xe**, sau đó chọn màu. Trên điện thoại có thể vuốt ngang ảnh xe. **Nhận báo giá** hiển thị giá từng phiên bản, đường dẫn gọi điện, soạn email và nút sao chép liên kết cấu hình.
 
 ## Chạy trên máy
 
@@ -12,6 +12,12 @@ npm run dev
 ```
 
 Chạy `npm run build` để tạo thư mục tĩnh `dist/`. Dùng `npm run preview` để xem thử bản build. Khi triển khai, đưa toàn bộ nội dung `dist/` lên máy chủ HTTPS để trình duyệt hỗ trợ sao chép liên kết.
+
+## Phim mở đầu VF 9
+
+Cuộn chuột hoặc vuốt lên một lần để khởi động phim. Cuộn tiếp để đến Tổng quan. Nút Xem phim hỗ trợ phát, tạm dừng và tiếp tục. Nút mũi tên vòng tròn phát lại từ đầu. Khách có thể bỏ qua bằng liên kết Tổng quan. Chế độ giảm chuyển động chỉ phát phim khi bấm nút.
+
+Phim 3D dựng sẵn, không âm thanh, có bản ngang 1440 × 900 và bản nhẹ 896 × 560 cho màn hình hẹp. Tệp MP4, ảnh chờ và ảnh VF 9 cuối phim nằm trong `src/media/`. Vite đặt tên tệp theo nội dung khi build. Khi chuyển máy chủ cần hỗ trợ kiểu `video/mp4` và yêu cầu HTTP Range để phát trên Safari. Cảnh biến hình mang tính nghệ thuật, dùng ảnh VF 9 đen cho phần thân xe hoàn thiện.
 
 ## Cảnh khám phá VF 7
 

@@ -22,7 +22,7 @@
     <link rel="preload" as="image" crossorigin href="./vinfast.png" />
     <link rel="icon" href="./favicon.png" />
     <link rel="preload" as="image" href="./bg.webp" />
-    <link rel="preload" as="image" href="./cars/vf7-1.webp" />
+    <link rel="preload" as="image" href="./cars/vf9-2.webp" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
@@ -40,79 +40,173 @@
         document.getElementById('intro').remove()
     </script>
     <a href="#tong-quan" class="skip">Bỏ qua điều hướng</a>
-    <header>
-      <div class="wrap header-inner">
-        <a href="#tong-quan" class="brand" aria-label="VinFast, trang chủ"
-          ><img src="./vinfast.png" alt="VinFast"
-        /></a>
-        <nav aria-label="Điều hướng chính">
-          <a href="#tong-quan" class="current">Tổng quan</a>
-          <button data-action="models">
-            Mẫu xe <i data-lucide="chevron-down"></i>
-          </button>
-          <a href="#cong-nghe">Công nghệ</a>
-          <button data-action="compare">So sánh xe</button>
-        </nav>
-        <a class="btn drive" target="_blank" rel="noopener" data-drive
-          ><i data-lucide="steering-wheel"></i>Đăng ký lái thử</a
-        >
-        <button
-          class="hamburger circle"
-          data-action="menu"
-          aria-label="Mở menu"
-        >
-          <i data-lucide="menu"></i>
-        </button>
-      </div>
-    </header>
     <main>
-      <section id="tong-quan" aria-label="Showroom ô tô điện">
-        <div class="stage">
-          <div class="wrap stage-inner">
-            <div class="identity">
-              <div id="model-summary" aria-live="polite">
-                <div class="kicker" id="category"></div>
-                <h1></h1>
-                <p class="from">Giá từ <strong id="price"></strong></p>
-              </div>
-              <div class="actions">
-                <button class="btn primary" data-action="quote">
-                  Nhận báo giá <i data-lucide="arrow-up-right"></i>
-                </button>
-                <button class="btn secondary" data-action="details">
-                  Xem chi tiết
-                </button>
-              </div>
-            </div>
-            <div class="scene" id="scene">
-              <div class="vehicle" id="vehicle"></div>
-            </div>
-            <dl id="specs"></dl>
-            <div class="paints">
-              <div id="swatches" role="group" aria-label="Màu ngoại thất"></div>
-              <p id="shade" aria-live="polite"></p>
-            </div>
-            <button
-              class="circle expand"
-              data-action="expand"
-              aria-label="Phóng to xe"
+      <div class="lobby">
+        <header class="daylight">
+          <div class="wrap header-inner">
+            <a href="#khoi-nguon" class="brand" aria-label="VinFast, trang chủ"
+              ><img src="./vinfast.png" alt="VinFast"
+            /></a>
+            <nav aria-label="Điều hướng chính">
+              <a href="#tong-quan" class="current">Tổng quan</a>
+              <button data-action="models">
+                Mẫu xe <i data-lucide="chevron-down"></i>
+              </button>
+              <a href="#cong-nghe">Công nghệ</a>
+              <button data-action="compare">So sánh xe</button>
+            </nav>
+            <a class="btn drive" target="_blank" rel="noopener" data-drive
+              ><i data-lucide="steering-wheel"></i>Đăng ký lái thử</a
             >
-              <i data-lucide="maximize"></i>
+            <button
+              class="hamburger circle"
+              data-action="menu"
+              aria-label="Mở menu"
+            >
+              <i data-lucide="menu"></i>
             </button>
           </div>
-        </div>
-        <div class="collection">
-          <div class="wrap rail">
-            <button class="circle" id="previous" aria-label="Mẫu xe trước">
-              <i data-lucide="chevron-left"></i>
-            </button>
-            <div id="models" role="group" aria-label="Chọn mẫu xe"></div>
-            <button class="circle" id="next" aria-label="Mẫu xe sau">
-              <i data-lucide="chevron-right"></i>
-            </button>
+        </header>
+        <section
+          id="khoi-nguon"
+          aria-label="Phim giới thiệu VinFast VF 9"
+          data-mode="ready"
+        >
+          <div class="screen">
+            <video
+              muted
+              playsinline
+              preload="none"
+              poster="/src/media/mercury.webp"
+              aria-describedby="film-story"
+              disablepictureinpicture
+            ></video>
+            <video
+              class="ripples"
+              muted
+              playsinline
+              preload="none"
+              aria-hidden="true"
+              hidden
+            ></video>
+            <img
+              class="final-frame"
+              src="/src/media/vf9.webp"
+              width="1600"
+              height="1000"
+              alt="VinFast VF 9 Jet Black"
+            />
           </div>
-        </div>
-      </section>
+          <p id="film-story" class="sr">
+            Bàn tay trồi lên từ vũng kim loại đen, nắm lấy chữ V và kéo logo
+            chìm xuống. Kim loại nổi gai, kết thành khung xe rồi phủ lên thân
+            chiếc VF 9.
+          </p>
+          <div class="wrap film-content">
+            <div class="film-title">
+              <p>SUV điện hạng E</p>
+              <h2>VF 9</h2>
+              <button type="button" class="btn watch">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M6 4.5a1 1 0 0 1 1.5-.86l13 7.5a1 1 0 0 1 0 1.72l-13 7.5A1 1 0 0 1 6 19.5Z"
+                  />
+                </svg>
+                <span>Xem phim</span>
+              </button>
+            </div>
+            <div class="film-bar">
+              <div class="transport">
+                <button
+                  type="button"
+                  class="restart"
+                  aria-label="Phát lại từ đầu"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 4v6h6M3.6 10a8.5 8.5 0 1 1 .7 6" />
+                  </svg>
+                </button>
+                <time>00:00</time>
+                <div class="film-track" aria-hidden="true"><div></div></div>
+                <time>00:08</time>
+              </div>
+              <button type="button" class="swipe">
+                <span>Cuộn để khám phá</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v17m-7-7 7 7 7-7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="tong-quan" aria-label="Showroom ô tô điện">
+          <div class="stage">
+            <div class="wrap stage-inner">
+              <div class="identity">
+                <div id="model-summary" aria-live="polite">
+                  <div class="kicker" id="category"></div>
+                  <h1></h1>
+                  <p class="from">Giá từ <strong id="price"></strong></p>
+                </div>
+                <div class="actions">
+                  <button class="btn primary" data-action="quote">
+                    Nhận báo giá <i data-lucide="arrow-up-right"></i>
+                  </button>
+                  <button class="btn secondary" data-action="details">
+                    Xem chi tiết
+                  </button>
+                </div>
+              </div>
+              <div class="scene" id="scene">
+                <div class="vehicle" id="vehicle"></div>
+              </div>
+              <dl id="specs"></dl>
+              <div class="paints">
+                <div
+                  id="swatches"
+                  role="group"
+                  aria-label="Màu ngoại thất"
+                ></div>
+                <p id="shade" aria-live="polite"></p>
+              </div>
+              <button
+                class="circle expand"
+                data-action="expand"
+                aria-label="Phóng to xe"
+              >
+                <i data-lucide="maximize"></i>
+              </button>
+            </div>
+          </div>
+          <div class="collection">
+            <div class="wrap rail">
+              <button class="circle" id="previous" aria-label="Mẫu xe trước">
+                <i data-lucide="chevron-left"></i>
+              </button>
+              <div id="models" role="group" aria-label="Chọn mẫu xe"></div>
+              <button class="circle" id="next" aria-label="Mẫu xe sau">
+                <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
       <section id="cong-nghe" aria-labelledby="tech-label">
         <div class="tech-stage">
           <div class="wrap tech-inner">
@@ -262,7 +356,7 @@
       </section>
     </main>
     <footer class="wrap">
-      <a href="#tong-quan" class="brand"
+      <a href="#khoi-nguon" class="brand"
         ><img src="./vinfast.png" alt="VinFast"
       /></a>
       <a href="https://vinfastauto.com/vn_vi" target="_blank" rel="noopener"
@@ -275,7 +369,7 @@
         rel="noopener"
         >Quyền riêng tư</a
       >
-      <a href="#tong-quan" class="circle" aria-label="Về đầu trang"
+      <a href="#khoi-nguon" class="circle" aria-label="Về đầu trang"
         ><i data-lucide="arrow-up"></i
       ></a>
     </footer>

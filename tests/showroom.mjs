@@ -77,6 +77,38 @@ try {
   await motion.goto(server.resolvedUrls.local[0])
   await motion.waitForSelector('#vehicle img')
   await motion.waitForSelector('#intro', { state: 'hidden', timeout: 4000 })
+  // One wheel gesture plays the whole sequence. A second enters the showroom.
+  await motion.mouse.wheel(0, 160)
+  await motion.waitForSelector('#khoi-nguon[data-mode=playing]')
+  await motion.waitForFunction(
+    () => document.querySelector('.screen video').currentTime > 0.8,
+  )
+  await motion.click('.watch')
+  await motion.waitForSelector('#khoi-nguon[data-mode=paused]', {
+    timeout: 2000,
+  })
+  await motion.click('.watch')
+  await motion.waitForSelector('#khoi-nguon[data-mode=ended]', {
+    timeout: 14000,
+  })
+  assert.equal(await motion.evaluate(() => scrollY), 0)
+  assert.equal(
+    await motion
+      .locator('.final-frame')
+      .evaluate((el) => getComputedStyle(el).opacity),
+    '1',
+  )
+  await motion.mouse.wheel(0, 180)
+  await motion.waitForFunction(
+    () =>
+      Math.abs(
+        document.querySelector('#tong-quan').getBoundingClientRect().top -
+          document.querySelector('header').offsetHeight,
+      ) < 2,
+  )
+  assert.equal(await motion.locator('h1').innerText(), 'VF 9')
+  assert.equal(await motion.locator('#shade').innerText(), 'Jet Black')
+  await motion.click('#models [data-id=vf7]')
   for (const shade of [3, 2, 4, 0]) {
     await motion.click('[data-color="' + shade + '"]')
     await motion.waitForTimeout(85)
@@ -177,9 +209,60 @@ try {
   await fallback.click('[data-part="2"]')
   await fallback.waitForSelector('[data-part="2"][aria-pressed=true]')
   assert.equal(await fallback.locator('.chassis').isVisible(), true)
+  // Real touch input, including a long upward swipe and replay on mobile.
+  const phone = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  })
+  phone.on('pageerror', (error) => errors.push(error.message))
+  await phone.goto(server.resolvedUrls.local[0])
+  await phone.waitForSelector('#intro', { state: 'hidden' })
+  const input = await phone.context().newCDPSession(phone)
+  async function swipeUp() {
+    for (const y of [670, 612, 535, 393, 300, 220]) {
+      await input.send('Input.dispatchTouchEvent', {
+        type: y === 670 ? 'touchStart' : 'touchMove',
+        touchPoints: [{ x: 230, y }],
+      })
+    }
+    await input.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [],
+    })
+  }
+  await swipeUp()
+  await phone.waitForSelector('#khoi-nguon[data-mode=playing]', {
+    timeout: 5000,
+  })
+  assert.match(
+    await phone
+      .locator('.screen video')
+      .first()
+      .evaluate((el) => el.currentSrc),
+    /mobile/,
+  )
+  await phone.waitForFunction(
+    () => document.querySelector('.screen video').currentTime > 1,
+  )
+  await phone.tap('.restart')
+  await phone.waitForFunction(
+    () => document.querySelector('.screen video').currentTime < 0.9,
+  )
+  assert.equal(await phone.evaluate(() => scrollY), 0)
+  await swipeUp()
+  await phone.waitForFunction(
+    () =>
+      Math.abs(
+        document.querySelector('#tong-quan').getBoundingClientRect().top - 66,
+      ) < 2,
+    {},
+    { timeout: 5000 },
+  )
+  await phone.close()
   assert.deepEqual(errors, [])
   console.log(
-    'Đã kiểm tra mẫu xe, màu sơn, cấu hình chia sẻ, báo giá, so sánh và linh kiện.',
+    'Đã kiểm tra phim VF 9, vuốt, phát lại, mẫu xe, màu sơn, cấu hình chia sẻ, báo giá, so sánh và linh kiện.',
   )
 } finally {
   await browser?.close()

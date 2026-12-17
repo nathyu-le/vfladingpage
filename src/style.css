@@ -1304,7 +1304,14 @@ thead th {
     padding-block: clamp(28px, 4.6svh, 48px) 28px;
     gap: clamp(14px, 2.6svh, 24px);
   }
-  #swatches:has(:nth-child(7)) {
+  #swatches:has(:nth-child(7):last-child) {
+    max-width: 100%;
+    column-gap: 0;
+  }
+  #swatches:has(:nth-child(7):last-child) .swatch {
+    width: min(14.28%, 46px);
+  }
+  #swatches:has(:nth-child(8)) {
     max-width: 288px;
     margin: auto;
   }
@@ -1314,7 +1321,7 @@ thead th {
 }
 .skip {
   position: absolute;
-  z-index: 5;
+  z-index: 10;
   left: 10px;
   top: -100px;
   background: #111;
